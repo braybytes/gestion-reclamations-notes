@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{% t "dashboard.student.title" %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <h1 class="text-3xl">{% t "dashboard.student.heading" %}</h1>
+  <p class="mt-1 text-muted">{% t "dashboard.student.subtitle" %}</p>
+</header>
+
+<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <section class="empty-state" aria-labelledby="empty-title">
+    <h2 id="empty-title" class="empty-state-title">{% t "dashboard.student.empty_title" %}</h2>
+    <p class="empty-state-body">{% t "dashboard.student.empty_body" %}</p>
+  </section>
+
+  <section class="card" aria-labelledby="session-title">
+    <h2 id="session-title" class="text-lg">{% t "dashboard.student.session_card_title" %}</h2>
+    <dl class="mt-4 text-sm">
+      <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "dashboard.student.identifier_label" %}</dt><dd class="code break-all text-right">{{ user.identifier }}</dd></div>
+      <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "dashboard.student.timezone_label" %}</dt><dd class="code">{{ time_zone }}</dd></div>
+      <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "dashboard.student.local_time_label" %}</dt><dd class="text-right">{{ now|fmt_datetime }}</dd></div>
+      <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "dashboard.current_year_label" %}</dt><dd class="code">{% if current_year %}{{ current_year.label }}{% else %}{% t "dashboard.no_current_year" %}{% endif %}</dd></div>
+      <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "dashboard.claim_window_label" %}</dt><dd class="text-right">{% if open_claim_term %}<span class="text-ok">{% t "dashboard.claim_open_until" term=open_claim_term.get_rank_display date=open_claim_term.claim_end|fmt_date %}</span>{% else %}{% t "dashboard.no_open_claim" %}{% endif %}</dd></div>
+      <div class="flex justify-between gap-4 py-2"><dt class="text-muted">{% t "dashboard.student.sample_scale_label" %}</dt><dd class="code">{{ sample_grade|fmt_number:2 }} / {{ max_grade }}</dd></div>
+    </dl>
+  </section>
+</div>
+{% endblock %}

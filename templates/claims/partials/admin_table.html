@@ -1,0 +1,32 @@
+{% if claims %}
+<div class="overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "claims.admin.list_title" %}</caption>
+    <thead><tr>
+      <th scope="col">{% t "claims.fields.submitted_at" %}</th>
+      <th scope="col">{% t "people.fields.matricule" %}</th>
+      <th scope="col">{% t "grades.fields.subject" %}</th>
+      <th scope="col" class="num">{% t "grades.fields.value" %}</th>
+      <th scope="col">{% t "claims.fields.status" %}</th>
+      <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for claim in claims %}
+      <tr>
+        <td class="whitespace-nowrap">{{ claim.submitted_at|fmt_date }}</td>
+        <td class="code whitespace-nowrap text-ink">{{ claim.grade.student.matricule }}</td>
+        <td><span class="code whitespace-nowrap">{{ claim.grade.subject.code }}</span> <span class="text-muted">{{ claim.grade.subject.title }}</span></td>
+        <td class="num">{{ claim.grade.value|fmt_number:2 }}</td>
+        <td>{% include "claims/partials/status_text.html" %}</td>
+        <td class="text-right"><a href="{% url 'claims:admin_detail' claim.pk %}" class="text-sm">{% t "claims.actions.open" %}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "components/pagination.html" %}
+{% elif is_filtered %}
+<section class="empty-state"><h2 class="empty-state-title">{% t "common.empty_filtered_title" %}</h2><p class="empty-state-body">{% t "common.empty_filtered_body" %}</p></section>
+{% else %}
+<section class="empty-state"><h2 class="empty-state-title">{% t "claims.admin.empty_title" %}</h2><p class="empty-state-body">{% t "claims.admin.empty_body" %}</p></section>
+{% endif %}

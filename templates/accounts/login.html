@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{% t "auth.login.title" %}{% endblock %}
+{% block content %}
+<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" data-motion="login">
+  {# Left: presentation panel, sticky on large screens while the right column scrolls. #}
+  <aside class="border-line lg:sticky lg:top-10 lg:self-start lg:border-r lg:pr-12" aria-labelledby="login-panel-title" data-motion="login-panel">
+    <p class="text-xs font-semibold uppercase tracking-wider text-accent" data-motion-item>{% t "auth.login.panel.eyebrow" %}</p>
+    <p id="login-panel-title" class="mt-3 font-serif text-4xl font-semibold leading-tight text-ink" data-motion-item>{% t "app.name" %}</p>
+    <div class="mt-5 h-0.5 w-16 origin-left bg-accent" data-motion="rule" aria-hidden="true"></div>
+    <p class="mt-5 text-muted" data-motion-item>{% t "auth.login.panel.lead" %}</p>
+    <ol class="mt-8 border-t border-line">
+      <li class="flex gap-4 border-b border-line py-4" data-motion-item><span class="code text-accent">01</span><div><p class="text-ink">{% t "auth.login.panel.step1_title" %}</p><p class="mt-1 text-sm text-muted">{% t "auth.login.panel.step1_body" %}</p></div></li>
+      <li class="flex gap-4 border-b border-line py-4" data-motion-item><span class="code text-accent">02</span><div><p class="text-ink">{% t "auth.login.panel.step2_title" %}</p><p class="mt-1 text-sm text-muted">{% t "auth.login.panel.step2_body" %}</p></div></li>
+      <li class="flex gap-4 border-b border-line py-4" data-motion-item><span class="code text-accent">03</span><div><p class="text-ink">{% t "auth.login.panel.step3_title" %}</p><p class="mt-1 text-sm text-muted">{% t "auth.login.panel.step3_body" %}</p></div></li>
+    </ol>
+    {% if open_claim_term %}
+    <p class="status-ok mt-6" data-motion-item>{% t "claims.student.window_open" term=open_claim_term.get_rank_display date=open_claim_term.claim_end|fmt_date %}</p>
+    {% else %}
+    <p class="status-info mt-6" data-motion-item>{% t "claims.student.no_window" %}</p>
+    {% endif %}
+  </aside>
+
+  {# Right: sign-in form and help. #}
+  <div class="flex flex-col gap-12">
+    <section class="card lg:p-8" aria-labelledby="login-title" data-motion="login-form">
+      <h1 id="login-title" class="text-3xl" data-motion-item>{% t "auth.login.heading" %}</h1>
+      <p class="mt-2 text-muted" data-motion-item>{% t "auth.login.lead" %}</p>
+      <form method="post" class="mt-8 flex flex-col gap-5" novalidate>
+        {% csrf_token %}
+        {% if form.errors %}{% for error in form.non_field_errors %}<p class="status-error" role="alert" data-motion="login-error">{{ error }}</p>{% endfor %}{% endif %}
+        <div data-motion-item>{% include "components/field.html" with field=form.username %}</div>
+        <div data-motion-item>{% include "components/field.html" with field=form.password %}</div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="pt-2" data-motion-item><button type="submit" class="btn-primary w-full">{% t "auth.login.submit" %}</button></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="login-help-title" data-motion="login-help">
+      <h2 id="login-help-title" class="text-xl" data-motion-item>{% t "auth.login.help.title" %}</h2>
+      <dl class="mt-4 border-t border-line">
+        <div class="border-b border-line py-4" data-motion-item><dt class="text-ink">{% t "auth.login.help.first_title" %}</dt><dd class="mt-1 text-sm text-muted">{% t "auth.login.help.first_body" %}</dd></div>
+        <div class="border-b border-line py-4" data-motion-item><dt class="text-ink">{% t "auth.login.help.forgot_title" %}</dt><dd class="mt-1 text-sm text-muted">{% t "auth.login.help.forgot_body" %}</dd></div>
+        <div class="border-b border-line py-4" data-motion-item><dt class="text-ink">{% t "auth.login.help.window_title" %}</dt><dd class="mt-1 text-sm text-muted">{% t "auth.login.help.window_body" %}</dd></div>
+        <div class="border-b border-line py-4" data-motion-item><dt class="text-ink">{% t "auth.login.help.privacy_title" %}</dt><dd class="mt-1 text-sm text-muted">{% t "auth.login.help.privacy_body" %}</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+{% endblock %}

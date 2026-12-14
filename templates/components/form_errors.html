@@ -1,0 +1,4 @@
+{% if form.errors %}
+  <p class="status-error mb-6" role="alert">{% t "validation.form_error_summary" %}</p>
+  {% for error in form.non_field_errors %}<p class="status-error mb-6">{{ error }}</p>{% endfor %}
+{% endif %}

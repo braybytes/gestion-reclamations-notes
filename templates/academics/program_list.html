@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{% t "academics.program.list_title" %}{% endblock %}
+{% block content %}
+{% url 'academics:program_create' as create_url %}
+{% include "components/page_header.html" with title_key="academics.program.list_title" lead_key="academics.program.list_lead" action_url=create_url action_key="academics.program.create" %}
+
+{% if programs %}
+<div class="mt-8 overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "academics.program.list_title" %}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{% t "academics.program.fields.code" %}</th>
+        <th scope="col">{% t "academics.program.fields.name" %}</th>
+        <th scope="col" class="num">{% t "academics.program.subject_count" %}</th>
+        <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for program in programs %}
+      <tr>
+        <td class="code text-ink">{{ program.code }}</td>
+        <td>{{ program.name }}</td>
+        <td class="num">{{ program.subject_count }}</td>
+        <td class="whitespace-nowrap text-right">
+          <div class="flex justify-end gap-4">
+            <a href="{% url 'academics:subject_list' %}?program={{ program.pk }}" class="text-sm">{% t "academics.program.view_subjects" %}</a>
+            <a href="{% url 'academics:program_update' program.pk %}" class="text-sm">{% t "common.actions.edit" %}</a>
+            <a href="{% url 'academics:program_delete' program.pk %}" class="text-sm text-danger">{% t "common.actions.delete" %}</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<section class="empty-state mt-8">
+  <h2 class="empty-state-title">{% t "academics.program.empty_title" %}</h2>
+  <p class="empty-state-body">{% t "academics.program.empty_body" %}</p>
+  <p class="mt-4"><a href="{{ create_url }}" class="btn-secondary">{% t "academics.program.create" %}</a></p>
+</section>
+{% endif %}
+{% endblock %}

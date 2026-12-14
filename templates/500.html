@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{% t "errors.500.title" %}{% endblock %}
+{% block content %}
+<section class="max-w-xl pt-6">
+  <p class="code text-sm text-muted">{% t "errors.500.code" %}</p>
+  <h1 class="mt-2 text-3xl">{% t "errors.500.heading" %}</h1>
+  <p class="mt-3 text-muted">{% t "errors.500.message" %}</p>
+  <p class="mt-8"><a href="/" class="btn-secondary">{% t "common.actions.back_home" %}</a></p>
+</section>
+{% endblock %}

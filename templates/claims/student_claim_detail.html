@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% t "claims.detail_title" %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <p class="text-sm"><a href="{% url 'claims:student_list' %}">{% t "claims.student.list_title" %}</a></p>
+  <h1 class="mt-1 text-3xl">{% t "claims.detail_title" %} <span class="code">{{ claim.grade.subject.code }}</span></h1>
+</header>
+<div class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <div class="flex flex-col gap-10">
+    {% include "claims/partials/reason_and_files.html" %}
+    {% include "claims/partials/timeline.html" with history=claim.history.all show_actor=False %}
+  </div>
+  <aside class="card">{% include "claims/partials/claim_summary.html" %}</aside>
+</div>
+{% endblock %}

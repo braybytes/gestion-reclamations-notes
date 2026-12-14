@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% t "claims.admin.list_title" %}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with title_key="claims.admin.list_title" lead_key="claims.admin.list_lead" %}
+<p class="mt-4 text-sm text-muted">{% for label, count in counters %}{{ label }} : <span class="code text-ink">{{ count }}</span>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+{% url 'claims:admin_list' as list_url %}
+<form method="get" action="{{ list_url }}" class="mt-6 flex flex-wrap items-end gap-4" role="search"
+      hx-get="{{ list_url }}" hx-target="#results" hx-trigger="change, keyup changed delay:400ms from:input[type=search]">
+  <div class="w-36">{% include "components/field.html" with field=filter_form.status %}</div>
+  <div class="w-36">{% include "components/field.html" with field=filter_form.cursus_semester %}</div>
+  <div class="w-40">{% include "components/field.html" with field=filter_form.program %}</div>
+  <div class="w-32">{% include "components/field.html" with field=filter_form.level %}</div>
+  <div class="w-56">{% include "components/field.html" with field=filter_form.subject %}</div>
+  <div class="w-36">{% include "components/field.html" with field=filter_form.q %}</div>
+  {% include "components/filter_actions.html" with reset_url=list_url %}
+</form>
+<div id="results" class="mt-8" aria-live="polite">{% include "claims/partials/admin_table.html" %}</div>
+{% endblock %}

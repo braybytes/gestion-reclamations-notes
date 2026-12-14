@@ -1,0 +1,12 @@
+<section aria-labelledby="timeline-title">
+  <h2 id="timeline-title" class="text-lg">{% t "claims.timeline.title" %}</h2>
+  <ol class="mt-4 border-l border-line">
+    {% for entry in history %}
+    <li class="border-b border-line py-3 pl-4 last:border-b-0">
+      <p class="text-sm text-ink">{% if entry.from_status %}{% t "claims.timeline.change" from=entry.get_from_status_display to=entry.get_to_status_display %}{% else %}{% t "claims.timeline.submitted" %}{% endif %}</p>
+      <p class="mt-0.5 text-xs text-muted">{{ entry.created_at|fmt_datetime }}{% if show_actor %} · <span class="code">{{ entry.actor.identifier }}</span>{% endif %}</p>
+      {% if entry.comment %}<p class="mt-2 whitespace-pre-line text-sm">{{ entry.comment }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

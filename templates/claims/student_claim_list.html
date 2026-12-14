@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% t "claims.student.list_title" %}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with title_key="claims.student.list_title" lead_key="claims.student.list_lead" %}
+{% if claims %}
+<div class="mt-8 overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "claims.student.list_title" %}</caption>
+    <thead><tr>
+      <th scope="col">{% t "grades.fields.subject" %}</th>
+      <th scope="col">{% t "claims.fields.submitted_at" %}</th>
+      <th scope="col" class="num">{% t "grades.fields.value" %}</th>
+      <th scope="col">{% t "claims.fields.status" %}</th>
+      <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for claim in claims %}
+      <tr>
+        <td><span class="code whitespace-nowrap">{{ claim.grade.subject.code }}</span> <span class="text-muted">{{ claim.grade.subject.title }}</span></td>
+        <td class="whitespace-nowrap">{{ claim.submitted_at|fmt_date }}</td>
+        <td class="num">{% if claim.new_value is not None %}{{ claim.old_value|fmt_number:2 }} / {{ claim.new_value|fmt_number:2 }}{% else %}{{ claim.grade.value|fmt_number:2 }}{% endif %}</td>
+        <td>{% include "claims/partials/status_text.html" %}</td>
+        <td class="text-right"><a href="{% url 'claims:student_detail' claim.pk %}" class="text-sm">{% t "claims.actions.view" %}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<section class="empty-state mt-8"><h2 class="empty-state-title">{% t "claims.student.empty_title" %}</h2><p class="empty-state-body">{% t "claims.student.empty_body" %}</p></section>
+{% endif %}
+{% endblock %}

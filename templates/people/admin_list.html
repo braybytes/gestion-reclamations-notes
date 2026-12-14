@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{% t "people.admins.list_title" %}{% endblock %}
+{% block content %}
+{% url 'people:admin_create' as create_url %}
+{% include "components/page_header.html" with title_key="people.admins.list_title" lead_key="people.admins.list_lead" action_url=create_url action_key="people.admins.create" %}
+<div class="mt-8 overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "people.admins.list_title" %}</caption>
+    <thead><tr>
+      <th scope="col">{% t "people.fields.email" %}</th>
+      <th scope="col">{% t "people.fields.status" %}</th>
+      <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for admin in admins %}
+      <tr>
+        <td class="code text-ink">{{ admin.identifier }}{% if admin.pk == user.pk %} <span class="font-sans text-xs text-muted">{% t "people.admins.you" %}</span>{% endif %}</td>
+        <td class="{% if admin.is_active %}text-muted{% else %}text-danger{% endif %}">{% if admin.is_active %}{% t "people.status.active" %}{% else %}{% t "people.status.inactive" %}{% endif %}</td>
+        <td class="whitespace-nowrap text-right">
+          {% if admin.pk != user.pk %}
+          <div class="flex items-center justify-end gap-4">
+            <form method="post" action="{% url 'people:reset_password' admin.pk %}">{% csrf_token %}<button type="submit" class="btn-link">{% t "people.actions.reset_password" %}</button></form>
+            <form method="post" action="{% url 'people:set_active' admin.pk %}">{% csrf_token %}
+              {% if admin.is_active %}<input type="hidden" name="active" value="0"><button type="submit" class="btn-link text-danger">{% t "people.actions.deactivate" %}</button>
+              {% else %}<input type="hidden" name="active" value="1"><button type="submit" class="btn-link">{% t "people.actions.activate" %}</button>{% endif %}
+            </form>
+          </div>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="mt-4 text-sm text-muted">{% t "people.admins.rules" %}</p>
+{% endblock %}

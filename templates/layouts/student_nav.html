@@ -1,0 +1,9 @@
+{% with current=request.resolver_match.url_name %}
+<nav class="js-reveal border-b border-line" aria-label="{% t 'nav.primary_label' %}">
+  <ul class="mx-auto flex w-full max-w-[72rem] flex-wrap gap-x-8 px-6">
+    <li><a href="{% url 'core:student_dashboard' %}" class="tab-link" {% if current == 'student_dashboard' %}aria-current="page"{% endif %}>{% t "nav.student.dashboard" %}</a></li>
+    <li><a href="{% url 'claims:student_grades' %}" class="tab-link" {% if nav_section == 'my_grades' %}aria-current="page"{% endif %}>{% t "nav.student.grades" %}</a></li>
+    <li><a href="{% url 'claims:student_list' %}" class="tab-link" {% if nav_section == 'my_claims' %}aria-current="page"{% endif %}>{% t "nav.student.claims" %}</a></li>
+  </ul>
+</nav>
+{% endwith %}

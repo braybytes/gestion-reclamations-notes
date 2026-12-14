@@ -1,0 +1,1 @@
+<span class="{% if claim.status == 'accepted' %}text-ok{% elif claim.status == 'rejected' %}text-danger{% elif claim.status == 'in_review' %}text-accent{% else %}text-ink{% endif %}">{{ claim.get_status_display }}</span>

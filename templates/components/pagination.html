@@ -1,0 +1,7 @@
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+<nav class="mt-6 flex items-center gap-6 text-sm" aria-label="{% t 'common.pagination.label' %}">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">{% t "common.pagination.previous" %}</a>{% endif %}
+  <span class="text-muted">{% t "common.pagination.status" page=page_obj.number total=page_obj.paginator.num_pages %}</span>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">{% t "common.pagination.next" %}</a>{% endif %}
+</nav>
+{% endif %}

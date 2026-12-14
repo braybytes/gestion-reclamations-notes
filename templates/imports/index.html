@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{% t "imports.title" %}{% endblock %}
+{% block content %}
+{% include "components/page_header.html" with title_key="imports.title" lead_key="imports.lead" %}
+<div class="mt-8 grid gap-6 lg:grid-cols-3">
+  {% for item in kinds %}
+  <section class="card flex flex-col" aria-labelledby="kind-{{ item.kind }}">
+    <h2 id="kind-{{ item.kind }}" class="text-lg">{% with key="imports.kinds."|add:item.kind %}{% t key %}{% endwith %}</h2>
+    <p class="mt-2 text-sm text-muted">{% with key="imports.descriptions."|add:item.kind %}{% t key %}{% endwith %}</p>
+    <p class="code mt-3 break-words text-xs text-muted">{{ item.columns|join:";" }}</p>
+    <div class="mt-auto flex flex-wrap gap-3 pt-5">
+      <a href="{% url 'imports:upload' item.kind %}" class="btn-primary">{% t "imports.actions.start" %}</a>
+      <a href="{% url 'imports:template' item.kind %}" class="btn-secondary">{% t "imports.actions.template" %}</a>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="mt-12" aria-labelledby="journal-title">
+  <h2 id="journal-title" class="text-xl">{% t "imports.journal.title" %}</h2>
+  {% if logs %}
+  <div class="mt-4 overflow-x-auto">
+    <table class="table">
+      <thead><tr>
+        <th scope="col">{% t "imports.journal.date" %}</th>
+        <th scope="col">{% t "imports.journal.user" %}</th>
+        <th scope="col">{% t "imports.journal.kind" %}</th>
+        <th scope="col">{% t "imports.journal.file" %}</th>
+        <th scope="col" class="num">{% t "imports.journal.rows" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td class="whitespace-nowrap">{{ log.created_at|fmt_datetime }}</td>
+          <td class="code">{{ log.user.identifier }}</td>
+          <td>{{ log.get_kind_display }}</td>
+          <td class="code break-all">{{ log.filename }}</td>
+          <td class="num">{{ log.row_count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "components/pagination.html" %}
+  {% else %}
+  <p class="mt-4 text-sm text-muted">{% t "imports.journal.empty" %}</p>
+  {% endif %}
+</section>
+{% endblock %}

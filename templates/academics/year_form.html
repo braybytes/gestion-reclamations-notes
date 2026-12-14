@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{% if object.pk %}{% t "academics.year.edit_title" %}{% else %}{% t "academics.year.create_title" %}{% endif %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <h1 class="text-3xl">{% if object.pk %}{% t "academics.year.edit_title" %} <span class="code">{{ object.label }}</span>{% else %}{% t "academics.year.create_title" %}{% endif %}</h1>
+  <p class="mt-1 text-muted">{% t "academics.year.form_lead" %}</p>
+</header>
+
+<form method="post" class="mt-8 flex max-w-3xl flex-col gap-10" novalidate>
+  {% csrf_token %}
+  {% if form.has_errors %}<p class="status-error" role="alert">{% t "validation.form_error_summary" %}</p>{% endif %}
+
+  <fieldset class="flex flex-col gap-5">
+    <legend class="mb-4 font-serif text-xl text-ink">{% t "academics.year.section_title" %}</legend>
+    {% for error in form.year_form.non_field_errors %}<p class="status-error">{{ error }}</p>{% endfor %}
+    <div class="max-w-xs">{% include "components/field.html" with field=form.year_form.label %}</div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {% include "components/field.html" with field=form.year_form.start_date %}
+      {% include "components/field.html" with field=form.year_form.end_date %}
+    </div>
+  </fieldset>
+
+  {% for term_form in form.term_forms %}
+  <fieldset class="flex flex-col gap-5 border-t border-line pt-8">
+    <legend class="float-left mb-4 w-full font-serif text-xl text-ink">{% if term_form.rank == 1 %}{% t "academics.term.rank_1" %}{% else %}{% t "academics.term.rank_2" %}{% endif %}</legend>
+    {% for error in term_form.non_field_errors %}<p class="status-error">{{ error }}</p>{% endfor %}
+    <div class="grid gap-5 sm:grid-cols-2">
+      {% include "components/field.html" with field=term_form.start_date %}
+      {% include "components/field.html" with field=term_form.end_date %}
+    </div>
+    <p class="text-sm font-semibold text-ink">{% t "academics.term.claim_window" %}</p>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {% include "components/field.html" with field=term_form.claim_start %}
+      {% include "components/field.html" with field=term_form.claim_end %}
+    </div>
+  </fieldset>
+  {% endfor %}
+
+  <div class="flex gap-3 border-t border-line pt-6">
+    <button type="submit" class="btn-primary">{% t "common.actions.save" %}</button>
+    <a href="{% url 'academics:year_list' %}" class="btn-secondary">{% t "common.actions.cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

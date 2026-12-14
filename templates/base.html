@@ -1,0 +1,38 @@
+{% load static tailwind_cli %}<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="{% if theme == 'light' %}light{% else %}dark{% endif %}">
+  {# History cache disabled: htmx would otherwise write to browser storage, forbidden here. #}
+  <meta name="htmx-config" content='{"historyEnabled": false, "historyCacheSize": 0, "refreshOnHistoryMiss": true}'>
+  <title>{% block title %}{% endblock %} · {% t "app.name" %}</title>
+  <link rel="preload" href="{% static 'fonts/source-sans-3-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/source-serif-4-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% tailwind_css %}
+  <script src="{% static 'js/motion-init.js' %}"></script>
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'vendor/gsap.min.js' %}" defer></script>
+  <script src="{% static 'js/motion.js' %}" defer></script>
+</head>
+<body class="min-h-screen" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-surface focus:px-3 focus:py-2">{% t "app.skip_to_content" %}</a>
+
+  {% include "layouts/header.html" %}
+
+  {% if user.is_authenticated and user.role == "admin" and not minimal %}
+    <div class="mx-auto flex w-full max-w-[72rem] flex-col gap-8 px-6 py-8 md:flex-row">
+      {% include "layouts/admin_sidebar.html" %}
+      <main id="main" class="min-w-0 flex-1">
+  {% else %}
+    {% if user.is_authenticated and user.role == "student" and not minimal %}
+      {% include "layouts/student_nav.html" %}
+    {% endif %}
+    <main id="main" class="mx-auto w-full max-w-[72rem] px-6 py-10">
+  {% endif %}
+      {% include "components/messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  {% if user.is_authenticated and user.role == "admin" and not minimal %}</div>{% endif %}
+</body>
+</html>

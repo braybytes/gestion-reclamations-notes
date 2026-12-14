@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% t "notifications.title" %}{% endblock %}
+{% block content %}
+<header class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+  <div>
+    <h1 class="text-3xl">{% t "notifications.title" %}</h1>
+    <p class="mt-1 text-muted">{% t "notifications.lead" %}</p>
+  </div>
+  {% if unread_notifications %}
+  <form method="post" action="{% url 'notifications:read_all' %}">{% csrf_token %}<button type="submit" class="btn-secondary">{% t "notifications.mark_all_read" %}</button></form>
+  {% endif %}
+</header>
+{% if notifications %}
+<ul class="mt-6 border-t border-line">
+  {% for notification in notifications %}
+  <li class="flex flex-col gap-1 border-b border-line py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+    <a href="{% url 'notifications:open' notification.pk %}" class="flex items-start gap-3 {% if notification.is_read %}text-muted{% else %}font-semibold text-ink{% endif %}">{% include "notifications/partials/type_icon.html" %}<span>{% if not notification.is_read %}<span class="sr-only">{% t "notifications.unread_label" %} </span>{% endif %}{{ notification.render }}</span></a>
+    <time datetime="{{ notification.created_at|date:'c' }}" class="whitespace-nowrap text-xs text-muted" title="{{ notification.created_at|fmt_datetime }}">{{ notification.created_at|fmt_relative }}</time>
+  </li>
+  {% endfor %}
+</ul>
+{% include "components/pagination.html" %}
+{% else %}
+<section class="empty-state mt-8"><h2 class="empty-state-title">{% t "notifications.empty_title" %}</h2><p class="empty-state-body">{% t "notifications.empty_body" %}</p></section>
+{% endif %}
+{% endblock %}

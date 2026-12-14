@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{% t "claims.student.grades_title" %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <h1 class="text-3xl">{% t "claims.student.grades_title" %}</h1>
+  <p class="mt-1 text-muted">{% if year %}{% t "claims.student.grades_lead" year=year.label %}{% else %}{% t "claims.student.no_year" %}{% endif %}</p>
+  {% if open_term %}<p class="status-ok mt-4">{% t "claims.student.window_open" term=open_term.get_rank_display date=open_term.claim_end|fmt_date %}</p>{% else %}<p class="status-info mt-4">{% t "claims.student.no_window" %}</p>{% endif %}
+</header>
+
+{% if not profile or not year %}
+<section class="empty-state mt-8"><h2 class="empty-state-title">{% t "claims.student.no_grades_title" %}</h2><p class="empty-state-body">{% t "claims.student.no_grades_body" %}</p></section>
+{% else %}
+{% for section in sections %}
+<section class="mt-10" aria-labelledby="term-{{ section.rank }}">
+  <h2 id="term-{{ section.rank }}" class="text-xl">{% if section.rank == 1 %}{% t "academics.term.rank_1" %}{% else %}{% t "academics.term.rank_2" %}{% endif %}</h2>
+  {% if section.rows %}
+  <div class="mt-4 overflow-x-auto">
+    <table class="table">
+      <thead><tr>
+        <th scope="col">{% t "academics.subject.fields.code" %}</th>
+        <th scope="col">{% t "academics.subject.fields.title" %}</th>
+        <th scope="col" class="num">{% t "grades.fields.value" %}</th>
+        <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+      </tr></thead>
+      <tbody>
+        {% for row in section.rows %}
+        <tr>
+          <td class="code whitespace-nowrap text-ink">{{ row.grade.subject.code }}</td>
+          <td>{{ row.grade.subject.title }}</td>
+          <td class="num text-ink">{{ row.grade.value|fmt_number:2 }}</td>
+          <td class="whitespace-nowrap text-right text-sm">
+            {% if not row.error %}<a href="{% url 'claims:create' row.grade.pk %}" class="btn-secondary min-h-8 px-3">{% t "claims.student.claim_action" %}</a>
+            {% elif row.claim %}<a href="{% url 'claims:student_detail' row.claim.pk %}" class="text-muted">{% t "claims.student.already_claimed" %}</a>
+            {% else %}<span class="text-muted">{% t "claims.student.window_closed" %}</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="mt-3 text-sm text-muted">{% t "claims.student.no_grades_term" %}</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

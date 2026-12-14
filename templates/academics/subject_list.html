@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% t "academics.subject.list_title" %}{% endblock %}
+{% block content %}
+{% url 'academics:subject_create' as create_url %}
+{% include "components/page_header.html" with title_key="academics.subject.list_title" lead_key="academics.subject.list_lead" action_url=create_url action_key="academics.subject.create" %}
+
+<form method="get" action="{% url 'academics:subject_list' %}" class="mt-8 flex flex-wrap items-end gap-4"
+      hx-get="{% url 'academics:subject_list' %}" hx-target="#subject-table" hx-trigger="change" hx-swap="innerHTML"
+      aria-label="{% t 'academics.subject.filters.label' %}">
+  <div class="w-56">{% include "components/field.html" with field=filter_form.program %}</div>
+  <div class="w-40">{% include "components/field.html" with field=filter_form.level %}</div>
+  <div class="w-40">{% include "components/field.html" with field=filter_form.cursus_semester %}</div>
+  <div class="flex gap-3">
+    <button type="submit" class="btn-secondary">{% t "academics.subject.filters.apply" %}</button>
+    <a href="{% url 'academics:subject_list' %}" class="btn-link self-center">{% t "academics.subject.filters.reset" %}</a>
+  </div>
+</form>
+
+<div id="subject-table" class="mt-8" aria-live="polite">
+  {% include "academics/partials/subject_table.html" %}
+</div>
+{% endblock %}

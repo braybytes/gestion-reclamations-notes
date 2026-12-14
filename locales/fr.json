@@ -1,0 +1,696 @@
+{
+  "app": {
+    "name": "Registre des réclamations",
+    "subtitle": "Cycle Licence — Suivi des notes et réclamations",
+    "skip_to_content": "Aller au contenu principal"
+  },
+  "common": {
+    "actions": {
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "back_home": "Retour à l'accueil",
+      "show_password": "Afficher le mot de passe",
+      "hide_password": "Masquer le mot de passe",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "label": "Actions",
+      "back_to_list": "Retour à la liste"
+    },
+    "labels": {
+      "language": "Langue",
+      "theme": "Thème",
+      "role": "Rôle",
+      "account": "Compte",
+      "required_indicator": "Champ obligatoire"
+    },
+    "select_placeholder": "Choisir…",
+    "delete": {
+      "title": "Confirmer la suppression",
+      "question": "Supprimer définitivement :",
+      "irreversible": "Cette action est irréversible.",
+      "success": "« {name} » a été supprimé.",
+      "protected": "Suppression impossible : {count} élément(s) dépendent de « {name} »."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "status": "Page {page} sur {total}"
+    },
+    "empty_filtered_title": "Aucun résultat pour ces filtres",
+    "empty_filtered_body": "Modifiez ou réinitialisez les filtres."
+  },
+  "preferences": {
+    "language": {
+      "selector_label": "Choix de la langue",
+      "fr": "FR",
+      "en": "EN",
+      "fr_name": "Français",
+      "en_name": "Anglais",
+      "switch_to_en": "Passer en anglais",
+      "switch_to_fr": "Passer en français"
+    },
+    "theme": {
+      "toggle_label": "Basculer le thème d'affichage",
+      "dark": "Sombre",
+      "light": "Clair",
+      "switch_to_light": "Passer en thème clair",
+      "switch_to_dark": "Passer en thème sombre"
+    }
+  },
+  "roles": {
+    "student": "Étudiant",
+    "admin": "Administration"
+  },
+  "nav": {
+    "primary_label": "Navigation principale",
+    "sidebar_label": "Navigation administration",
+    "user_menu_label": "Menu utilisateur",
+    "student": {
+      "dashboard": "Tableau de bord",
+      "grades": "Mes notes",
+      "claims": "Mes réclamations",
+      "notifications": "Notifications"
+    },
+    "admin": {
+      "dashboard": "Tableau de bord",
+      "academics": "Structure académique",
+      "accounts": "Comptes",
+      "grades": "Notes",
+      "claims": "Réclamations",
+      "notifications": "Notifications",
+      "years": "Années scolaires",
+      "programs": "Filières",
+      "subjects": "Matières",
+      "operations": "Gestion",
+      "students": "Étudiants",
+      "imports": "Imports",
+      "admins": "Administrateurs",
+      "settings": "Paramètres"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "heading": "Accès au portail",
+      "lead": "Identifiez-vous avec votre matricule étudiant ou votre adresse professionnelle.",
+      "identifier_label": "Identifiant (matricule ou email)",
+      "identifier_help": "Exemple étudiant : 21L0042 — Administration : adresse email.",
+      "password_label": "Mot de passe",
+      "submit": "Se connecter",
+      "invalid_credentials": "Identifiant ou mot de passe incorrect.",
+      "inactive_account": "Ce compte est désactivé. Contactez l'administration.",
+      "already_authenticated": "Vous êtes déjà connecté.",
+      "panel": {
+        "eyebrow": "Cycle Licence",
+        "lead": "Consultez vos notes et déposez une réclamation pendant la période ouverte. Chaque demande est suivie jusqu'à la décision.",
+        "step1_title": "Consulter vos notes",
+        "step1_body": "Les notes de l'année en cours, classées par semestre.",
+        "step2_title": "Déposer une réclamation",
+        "step2_body": "Un motif précis et, si besoin, vos justificatifs (PDF, JPG ou PNG).",
+        "step3_title": "Suivre la décision",
+        "step3_body": "Prise en charge, acceptation ou rejet : vous êtes notifié à chaque étape."
+      },
+      "help": {
+        "title": "Besoin d'aide ?",
+        "first_title": "Première connexion",
+        "first_body": "Utilisez le mot de passe temporaire remis par l'administration ; vous devrez le changer immédiatement.",
+        "forgot_title": "Mot de passe oublié",
+        "forgot_body": "Adressez-vous à la scolarité : un administrateur peut réinitialiser votre mot de passe.",
+        "window_title": "Périodes de réclamation",
+        "window_body": "Une réclamation n'est possible que pendant la période ouverte du semestre concerné, une seule fois par note.",
+        "privacy_title": "Confidentialité",
+        "privacy_body": "Vos pièces jointes ne sont visibles que par vous et l'administration ; aucun message n'est envoyé par email."
+      }
+    },
+    "logout": {
+      "submit": "Déconnexion",
+      "success": "Vous avez été déconnecté."
+    },
+    "password_change": {
+      "title": "Changement de mot de passe",
+      "heading": "Mettre à jour votre mot de passe",
+      "lead": "Choisissez un nouveau mot de passe d'au moins 8 caractères.",
+      "forced_notice": "Pour des raisons de sécurité, vous devez modifier votre mot de passe avant de continuer.",
+      "current_password_label": "Mot de passe actuel",
+      "new_password_label": "Nouveau mot de passe",
+      "confirm_password_label": "Confirmation du nouveau mot de passe",
+      "new_password_help": "Minimum 8 caractères, différent de votre identifiant.",
+      "submit": "Enregistrer le mot de passe",
+      "wrong_current_password": "Le mot de passe actuel est incorrect.",
+      "mismatch": "Les deux nouveaux mots de passe ne correspondent pas.",
+      "same_as_current": "Le nouveau mot de passe doit être différent de l'actuel.",
+      "too_short": "Le mot de passe doit contenir au moins {min_length} caractères.",
+      "too_similar": "Le mot de passe est trop proche de votre identifiant.",
+      "too_common": "Ce mot de passe est trop courant.",
+      "entirely_numeric": "Le mot de passe ne peut pas être uniquement numérique.",
+      "invalid_password": "Ce mot de passe ne respecte pas les règles de sécurité.",
+      "success": "Votre mot de passe a été mis à jour."
+    }
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "form_error_summary": "Veuillez corriger les erreurs signalées ci-dessous.",
+    "invalid": "Saisissez une valeur valide.",
+    "max_length": "Cette valeur est trop longue.",
+    "invalid_choice": "Sélectionnez une valeur proposée.",
+    "out_of_range": "Cette valeur est hors des limites autorisées."
+  },
+  "dashboard": {
+    "student": {
+      "title": "Tableau de bord étudiant",
+      "heading": "Espace étudiant",
+      "subtitle": "Cycle licence — Semestres S1 à S6",
+      "empty_title": "Aucune donnée académique disponible",
+      "empty_body": "Les années scolaires, matières et relevés de notes seront publiés prochainement par l'administration.",
+      "session_card_title": "Informations de session",
+      "identifier_label": "Matricule",
+      "timezone_label": "Fuseau horaire",
+      "local_time_label": "Date du serveur",
+      "sample_scale_label": "Barème de notation"
+    },
+    "admin": {
+      "title": "Tableau de bord administration",
+      "heading": "Administration du cycle licence",
+      "subtitle": "Configuration académique, notes et traitement des réclamations",
+      "empty_title": "Socle prêt pour la configuration",
+      "empty_body": "Les modules de gestion des années scolaires, filières, matières, notes et réclamations seront ajoutés aux prochaines étapes.",
+      "session_card_title": "État du système",
+      "identifier_label": "Compte connecté",
+      "timezone_label": "Fuseau horaire",
+      "local_time_label": "Date du serveur",
+      "sample_scale_label": "Barème de notation"
+    },
+    "coming_soon_note": "Section prévue aux étapes suivantes.",
+    "current_year_label": "Année courante",
+    "claim_window_label": "Réclamations",
+    "no_current_year": "Aucune",
+    "claim_open_until": "{term} ouvertes jusqu'au {date}",
+    "no_open_claim": "Aucune période ouverte"
+  },
+  "errors": {
+    "403": {
+      "code": "403",
+      "title": "Accès refusé",
+      "heading": "Accès non autorisé",
+      "message": "Vous ne disposez pas des droits nécessaires pour consulter cette page."
+    },
+    "404": {
+      "code": "404",
+      "title": "Page introuvable",
+      "heading": "Ressource introuvable",
+      "message": "La page demandée n'existe pas ou a été déplacée."
+    },
+    "500": {
+      "code": "500",
+      "title": "Erreur interne",
+      "heading": "Erreur du serveur",
+      "message": "Une erreur inattendue est survenue. Veuillez réessayer ultérieurement."
+    }
+  },
+  "format": {
+    "decimal_separator": ",",
+    "thousands_separator": " ",
+    "date_long": "{day} {month} {year}",
+    "datetime_long": "{date} à {hour} h {minute}",
+    "months": {
+      "1": "janvier",
+      "2": "février",
+      "3": "mars",
+      "4": "avril",
+      "5": "mai",
+      "6": "juin",
+      "7": "juillet",
+      "8": "août",
+      "9": "septembre",
+      "10": "octobre",
+      "11": "novembre",
+      "12": "décembre"
+    },
+    "relative": {
+      "just_now": "à l'instant",
+      "minutes_one": "il y a {n} minute",
+      "minutes_other": "il y a {n} minutes",
+      "hours_one": "il y a {n} heure",
+      "hours_other": "il y a {n} heures",
+      "days_one": "il y a {n} jour",
+      "days_other": "il y a {n} jours"
+    }
+  },
+  "admin_site": {
+    "fieldsets": {
+      "role_preferences": "Rôle et préférences",
+      "permissions": "Permissions",
+      "dates": "Dates"
+    }
+  },
+  "cli": {
+    "seed": {
+      "debug_only": "Commande réservée au développement (DEBUG=True).",
+      "done": "Comptes de test prêts : {admin} (admin) et {student} (étudiant)."
+    },
+    "demo": {
+      "not_empty": "La base contient déjà des données : relancez avec --reset pour la vider d'abord.",
+      "done": "Données de démonstration chargées : année {year}, {grades} notes.",
+      "window": "Période de réclamation ouverte : semestre {rank}, jusqu'au {date}.",
+      "claims": "Réclamations : {submitted} déposées, {in_review} en cours, {accepted} acceptées, {rejected} rejetées.",
+      "credentials": "Identifiants (mot de passe commun : {password}) :"
+    }
+  },
+  "academics": {
+    "claim_status": {
+      "upcoming": "À venir",
+      "open": "Ouverte",
+      "closed": "Fermée"
+    },
+    "year": {
+      "list_title": "Années scolaires",
+      "list_lead": "Chaque année comporte deux semestres et leurs périodes de réclamation.",
+      "create": "Nouvelle année",
+      "create_title": "Nouvelle année scolaire",
+      "edit_title": "Modifier l'année",
+      "form_lead": "L'année et ses deux semestres sont enregistrés ensemble.",
+      "section_title": "Année",
+      "period": "Période",
+      "current_marker": "Année courante",
+      "set_current": "Définir comme courante",
+      "empty_title": "Aucune année scolaire",
+      "empty_body": "Créez la première année pour définir les semestres et les périodes de réclamation.",
+      "delete_warning": "Les deux semestres de cette année seront supprimés avec elle.",
+      "fields": {
+        "label": "Libellé",
+        "label_help": "Format AAAA-AAAA, par exemple 2026-2027.",
+        "start_date": "Début de l'année",
+        "end_date": "Fin de l'année"
+      },
+      "errors": {
+        "label_taken": "Une année porte déjà ce libellé.",
+        "label_format": "Le libellé doit suivre le format AAAA-AAAA avec deux années consécutives.",
+        "dates_order": "La date de fin doit être postérieure à la date de début.",
+        "current_taken": "Une seule année peut être l'année courante."
+      },
+      "messages": {
+        "created": "L'année {label} a été créée.",
+        "updated": "L'année {label} a été mise à jour.",
+        "set_current": "{label} est désormais l'année courante.",
+        "protected": "Suppression impossible : {count} élément(s) dépendent de l'année « {name} »."
+      }
+    },
+    "term": {
+      "rank_1": "Semestre 1",
+      "rank_2": "Semestre 2",
+      "claim_window": "Période de réclamation",
+      "claim_window_s1": "Réclamations S1",
+      "claim_window_s2": "Réclamations S2",
+      "fields": {
+        "start_date": "Début du semestre",
+        "end_date": "Fin du semestre",
+        "claim_start": "Ouverture des réclamations",
+        "claim_end": "Clôture des réclamations",
+        "claim_end_help": "Inclusive jusqu'à 23 h 59 (heure de Douala). Peut dépasser la fin du semestre."
+      },
+      "errors": {
+        "dates_order": "La fin du semestre doit être postérieure à son début.",
+        "claim_order": "La clôture des réclamations ne peut pas précéder leur ouverture.",
+        "claim_before_start": "Les réclamations ne peuvent pas s'ouvrir avant le début du semestre.",
+        "rank_taken": "Ce semestre existe déjà pour cette année.",
+        "rank_invalid": "Le rang du semestre doit être 1 ou 2.",
+        "outside_year": "Le semestre doit se situer dans les dates de l'année.",
+        "second_before_first": "Le semestre 2 doit commencer après la fin du semestre 1.",
+        "claim_overlap": "La période de réclamation du semestre 2 doit commencer après la clôture de celle du semestre 1."
+      }
+    },
+    "program": {
+      "list_title": "Filières",
+      "list_lead": "Les codes de filière préfixent les codes matières.",
+      "create": "Nouvelle filière",
+      "create_title": "Nouvelle filière",
+      "edit_title": "Modifier la filière",
+      "subject_count": "Matières",
+      "view_subjects": "Voir les matières",
+      "empty_title": "Aucune filière",
+      "empty_body": "Créez une filière avant d'ajouter des matières.",
+      "fields": {
+        "code": "Code",
+        "code_help": "2 à 5 lettres majuscules, par exemple INF.",
+        "name": "Intitulé"
+      },
+      "errors": {
+        "code": "Le code doit comporter 2 à 5 lettres majuscules.",
+        "code_taken": "Ce code de filière est déjà utilisé."
+      },
+      "messages": {
+        "created": "La filière {code} a été créée.",
+        "updated": "La filière {code} a été mise à jour.",
+        "protected": "Suppression impossible : la filière « {name} » contient {count} matière(s). Supprimez-les d'abord."
+      }
+    },
+    "subject": {
+      "list_title": "Matières",
+      "list_lead": "Le code est calculé : filière, niveau, numéro, semestre du cursus (INF 345 = niveau 3, matière 4, S5).",
+      "create": "Nouvelle matière",
+      "create_title": "Nouvelle matière",
+      "edit_title": "Modifier la matière",
+      "form_lead": "Le niveau est déduit du semestre du cursus.",
+      "count": "{count} matière(s)",
+      "semester_option": "Semestre {n}",
+      "level_option": "Niveau {n}",
+      "semester_short": "S{n}",
+      "empty_title": "Aucune matière",
+      "empty_body": "Ajoutez les matières de chaque filière, semestre par semestre.",
+      "empty_filtered_title": "Aucune matière pour ces filtres",
+      "empty_filtered_body": "Modifiez ou réinitialisez les filtres.",
+      "filters": {
+        "label": "Filtrer les matières",
+        "all": "Tous",
+        "apply": "Filtrer",
+        "reset": "Réinitialiser"
+      },
+      "fields": {
+        "code": "Code",
+        "program": "Filière",
+        "level": "Niveau",
+        "cursus_semester": "Semestre du cursus",
+        "cursus_semester_short": "Semestre",
+        "cursus_semester_help": "S1 et S2 : niveau 1, S3 et S4 : niveau 2, S5 et S6 : niveau 3.",
+        "number": "Numéro",
+        "title": "Intitulé",
+        "term": "Semestre de l'année"
+      },
+      "errors": {
+        "slot_taken": "Une matière de cette filière porte déjà ce numéro pour ce semestre.",
+        "level_mismatch": "Le niveau ne correspond pas au semestre du cursus.",
+        "semester_range": "Le semestre du cursus doit être compris entre 1 et 6.",
+        "number_range": "Le numéro doit être compris entre 1 et 6.",
+        "code_format": "Code matière invalide « {code} » : format attendu « INF 345 ».",
+        "code_inconsistent": "Code matière incohérent « {code} » : le niveau ne correspond pas au semestre, ou un chiffre est hors limites.",
+        "code_unknown": "Aucune matière ne correspond au code « {code} »."
+      },
+      "messages": {
+        "created": "La matière {code} a été créée.",
+        "updated": "La matière {code} a été mise à jour.",
+        "protected": "Suppression impossible : {count} élément(s) dépendent de la matière « {name} »."
+      }
+    }
+  },
+  "people": {
+    "errors": {
+      "level": "Le niveau doit être compris entre 1 et 3.",
+      "reset_self": "Utilisez la page « Changement de mot de passe » pour votre propre compte.",
+      "deactivate_self": "Vous ne pouvez pas désactiver votre propre compte.",
+      "last_admin": "Impossible : il doit toujours rester au moins un administrateur actif.",
+      "matricule_format": "Le matricule doit contenir 3 à 20 lettres majuscules ou chiffres.",
+      "identifier_taken": "Cet identifiant est déjà utilisé.",
+      "email_invalid": "Saisissez une adresse email valide."
+    },
+    "fields": {
+      "last_name": "Nom",
+      "first_name": "Prénom",
+      "program": "Filière",
+      "level": "Niveau",
+      "matricule": "Matricule",
+      "matricule_help": "Lettres majuscules et chiffres, par exemple 21L0042.",
+      "email": "Adresse email",
+      "email_help": "Sert uniquement d'identifiant de connexion : aucun message n'est jamais envoyé.",
+      "identifier": "Identifiant",
+      "name": "Nom et prénom",
+      "status": "État"
+    },
+    "filters": {
+      "search": "Recherche",
+      "search_placeholder": "Matricule ou nom"
+    },
+    "messages": {
+      "student_updated": "L'étudiant {matricule} a été mis à jour.",
+      "activated": "Le compte {identifier} a été activé.",
+      "deactivated": "Le compte {identifier} a été désactivé."
+    },
+    "credentials": {
+      "title": "Identifiants initiaux",
+      "once_notice": "Ce mot de passe n'est affiché qu'une seule fois. Il n'est ni conservé en clair ni envoyé : transmettez-le maintenant à la personne concernée.",
+      "password": "Mot de passe temporaire",
+      "must_change": "Il devra être changé à la première connexion."
+    },
+    "students": {
+      "list_title": "Étudiants",
+      "list_lead": "Comptes étudiants, filière et niveau.",
+      "create": "Nouvel étudiant",
+      "empty_title": "Aucun étudiant",
+      "empty_body": "Créez les étudiants un par un ou importez-les depuis un fichier CSV.",
+      "edit_title": "Modifier l'étudiant",
+      "create_title": "Nouvel étudiant",
+      "create_lead": "Un mot de passe temporaire sera généré et affiché une seule fois."
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Désactivé",
+      "must_change": "Mot de passe à changer"
+    },
+    "actions": {
+      "reset_password": "Réinitialiser le mot de passe",
+      "deactivate": "Désactiver",
+      "activate": "Réactiver"
+    },
+    "admins": {
+      "list_title": "Administrateurs",
+      "list_lead": "Comptes ayant accès à l'administration.",
+      "create": "Nouvel administrateur",
+      "you": "(vous)",
+      "rules": "Un administrateur ne peut pas se désactiver lui-même, il reste toujours au moins un administrateur actif, et aucun compte n'est supprimé.",
+      "create_title": "Nouvel administrateur",
+      "create_lead": "Un mot de passe temporaire sera généré et affiché une seule fois."
+    }
+  },
+  "grades": {
+    "errors": {
+      "duplicate": "Une note existe déjà pour cet étudiant, cette matière et cette année.",
+      "range": "La note doit être comprise entre 0 et 20.",
+      "subject_mismatch": "La matière {code} ne correspond pas à la filière ou au niveau de l'étudiant {matricule}.",
+      "invalid": "Saisissez un nombre, par exemple 12,5.",
+      "too_many_decimals": "Deux décimales au maximum.",
+      "unknown_student": "Aucun étudiant ne porte le matricule « {matricule} »."
+    },
+    "fields": {
+      "subject": "Matière",
+      "academic_year": "Année scolaire",
+      "value": "Note sur 20",
+      "value_help": "Virgule ou point décimal, deux décimales au maximum."
+    },
+    "messages": {
+      "created": "Note enregistrée : {code} pour {matricule}.",
+      "updated": "Note mise à jour : {code} pour {matricule}.",
+      "protected": "Suppression impossible : une réclamation porte sur cette note."
+    },
+    "list_title": "Notes",
+    "list_lead": "Notes sur 20, historisées à chaque modification.",
+    "create": "Saisir une note",
+    "count": "{count} note(s)",
+    "empty_title": "Aucune note",
+    "empty_body": "Saisissez des notes une par une ou importez-les depuis un fichier CSV.",
+    "create_title": "Saisir une note",
+    "create_lead": "La matière doit correspondre à la filière et au niveau de l'étudiant.",
+    "edit_title": "Modifier la note",
+    "history": {
+      "title": "Historique",
+      "date": "Date",
+      "author": "Auteur",
+      "system": "Système"
+    }
+  },
+  "imports": {
+    "title": "Imports CSV",
+    "lead": "Chaque fichier est entièrement vérifié avant écriture ; rien n'est enregistré s'il reste une erreur.",
+    "expected_columns": "Colonnes attendues :",
+    "kinds": {
+      "subjects": "Import des matières",
+      "students": "Import des étudiants",
+      "grades": "Import des notes"
+    },
+    "descriptions": {
+      "subjects": "Ajoute des matières aux filières existantes.",
+      "students": "Crée les comptes étudiants ; les mots de passe initiaux sont fournis une seule fois dans un fichier.",
+      "grades": "Enregistre des notes pour l'année choisie ; une note existante est refusée sauf si la mise à jour est cochée."
+    },
+    "errors": {
+      "too_large": "Le fichier dépasse {max_mb} Mo.",
+      "encoding": "Le fichier doit être encodé en UTF-8.",
+      "empty": "Le fichier est vide.",
+      "missing_column": "Colonne obligatoire absente : {column}.",
+      "unknown_column": "Colonne inconnue : {column}.",
+      "duplicate_column": "Colonne en double : {column}.",
+      "too_many_rows": "Le fichier dépasse {max_rows} lignes.",
+      "column_count": "Nombre de valeurs incorrect : {found} au lieu de {expected}.",
+      "malformed": "Le fichier CSV est mal formé.",
+      "no_rows": "Le fichier ne contient aucune ligne de données.",
+      "required": "Valeur obligatoire.",
+      "too_long": "Valeur trop longue ({max} caractères au maximum).",
+      "unknown_program": "Filière inconnue : « {code} ».",
+      "semester": "Le semestre du cursus doit être un entier de 1 à 6.",
+      "number": "Le numéro doit être un entier de 1 à 6.",
+      "level": "Le niveau doit être 1, 2 ou 3.",
+      "duplicate_in_file": "Doublon de la ligne {line}.",
+      "grade_exists": "Une note existe déjà ({value}). Cochez « mettre à jour les notes existantes » pour la remplacer.",
+      "expired": "Cet aperçu a expiré ou a déjà été utilisé : envoyez de nouveau le fichier.",
+      "credentials_gone": "Ce fichier d'identifiants a déjà été téléchargé ou a expiré (10 minutes)."
+    },
+    "actions": {
+      "update": "Mise à jour",
+      "create": "Création",
+      "start": "Importer",
+      "template": "Télécharger le modèle",
+      "validate": "Vérifier le fichier",
+      "confirm": "Confirmer l'import"
+    },
+    "fields": {
+      "file": "Fichier CSV",
+      "file_help": "UTF-8, séparateur ; ou , — 2 Mo et 5000 lignes au maximum.",
+      "update_existing": "Mettre à jour les notes existantes"
+    },
+    "messages": {
+      "done": "Import terminé : {created} création(s), {updated} mise(s) à jour."
+    },
+    "credentials": {
+      "title": "Identifiants initiaux",
+      "body": "{count} compte(s) créé(s). Le fichier des mots de passe initiaux est prêt.",
+      "once_notice": "Ce fichier ne peut être téléchargé qu'une seule fois, dans les 10 minutes, depuis cette session.",
+      "download": "Télécharger les identifiants"
+    },
+    "journal": {
+      "title": "Journal des imports",
+      "date": "Date",
+      "user": "Par",
+      "kind": "Type",
+      "file": "Fichier",
+      "rows": "Lignes",
+      "empty": "Aucun import pour le moment."
+    },
+    "preview": {
+      "title": "Aperçu",
+      "summary": "{valid} ligne(s) valide(s), {errors} erreur(s).",
+      "blocked": "Corrigez le fichier et envoyez-le de nouveau : l'import est refusé tant qu'il reste une erreur.",
+      "errors_caption": "Erreurs",
+      "line": "Ligne",
+      "column": "Colonne",
+      "message": "Message",
+      "ready": "{count} ligne(s) prête(s) à être importée(s).",
+      "valid_caption": "Lignes valides",
+      "truncated": "Seules les 50 premières lignes sont affichées."
+    },
+    "preview_columns": {
+      "code": "Code",
+      "title": "Intitulé",
+      "matricule": "Matricule",
+      "last_name": "Nom",
+      "first_name": "Prénom",
+      "program_code": "Filière",
+      "level": "Niveau",
+      "subject_code": "Matière",
+      "value_display": "Note",
+      "action": "Opération"
+    }
+  },
+  "claims": {
+    "status": {
+      "submitted": "Déposée",
+      "in_review": "En cours d'examen",
+      "accepted": "Acceptée",
+      "rejected": "Rejetée"
+    },
+    "errors": {
+      "invalid_transition": "Cette action n'est pas possible dans l'état actuel de la réclamation.",
+      "reason_length": "Le motif doit contenir entre {min} et {max} caractères.",
+      "history_immutable": "L'historique d'une réclamation ne peut être ni modifié ni supprimé.",
+      "too_many_files": "{max} fichiers au maximum.",
+      "file_type": "« {name} » : seuls les fichiers PDF, JPG et PNG sont acceptés.",
+      "file_size": "« {name} » dépasse {max_mb} Mo.",
+      "file_signature": "« {name} » : le contenu ne correspond pas à un fichier PDF, JPG ou PNG.",
+      "not_found": "Réclamation ou note introuvable.",
+      "already_claimed": "Une réclamation a déjà été déposée pour cette note.",
+      "window_closed": "La période de réclamation est fermée.",
+      "wrong_year": "Cette note n'appartient pas à l'année de la période de réclamation ouverte.",
+      "wrong_term": "Cette matière n'appartient pas au semestre dont la période de réclamation est ouverte.",
+      "forbidden": "Action réservée aux administrateurs.",
+      "response_length": "La réponse doit contenir au moins {min} caractères.",
+      "new_value_required": "Indiquez la nouvelle note.",
+      "same_value": "La nouvelle note doit être différente de l'ancienne."
+    },
+    "fields": {
+      "reason": "Motif",
+      "reason_help": "Expliquez précisément ce qui vous semble erroné ({min} à {max} caractères).",
+      "attachments": "Pièces jointes",
+      "attachments_help": "Facultatif : {max} fichiers au maximum, PDF, JPG ou PNG, {max_mb} Mo chacun.",
+      "response": "Réponse à l'étudiant",
+      "new_value": "Nouvelle note",
+      "status": "État",
+      "term": "Semestre",
+      "old_value": "Ancienne note",
+      "current_value": "Note",
+      "submitted_at": "Déposée le"
+    },
+    "messages": {
+      "submitted": "Votre réclamation sur {code} a été déposée.",
+      "taken": "Réclamation prise en charge.",
+      "accepted": "Réclamation acceptée : la note a été mise à jour.",
+      "rejected": "Réclamation rejetée."
+    },
+    "actions": {
+      "view": "Voir",
+      "open": "Ouvrir",
+      "take": "Prendre en charge",
+      "accept": "Accepter",
+      "reject": "Rejeter"
+    },
+    "timeline": {
+      "title": "Historique",
+      "submitted": "Réclamation déposée",
+      "change": "{from} → {to}"
+    },
+    "detail_title": "Réclamation",
+    "student": {
+      "grades_title": "Mes notes",
+      "grades_lead": "Année scolaire {year}.",
+      "no_year": "Aucune année scolaire en cours.",
+      "window_open": "Réclamations ouvertes pour le {term} jusqu'au {date}.",
+      "no_window": "Aucune période de réclamation n'est ouverte actuellement.",
+      "no_grades_title": "Aucune note",
+      "no_grades_body": "Vos notes apparaîtront ici dès leur publication.",
+      "no_grades_term": "Aucune note pour ce semestre.",
+      "claim_action": "Réclamer",
+      "already_claimed": "Réclamation déposée",
+      "window_closed": "Période fermée",
+      "form_title": "Nouvelle réclamation",
+      "form_lead": "Une seule réclamation par note ; elle ne peut plus être modifiée une fois déposée.",
+      "submit": "Déposer la réclamation",
+      "grade_card": "Note concernée",
+      "list_title": "Mes réclamations",
+      "list_lead": "Suivi de vos réclamations et des réponses.",
+      "empty_title": "Aucune réclamation",
+      "empty_body": "Vous pouvez réclamer depuis « Mes notes » pendant une période ouverte."
+    },
+    "admin": {
+      "list_title": "Réclamations",
+      "list_lead": "File d'attente, de la plus ancienne à la plus récente.",
+      "empty_title": "Aucune réclamation",
+      "empty_body": "Les réclamations déposées par les étudiants apparaîtront ici.",
+      "actions_title": "Traitement",
+      "take_help": "Prenez la réclamation en charge avant de rendre une décision.",
+      "closed_help": "Décision rendue : la réclamation est close."
+    }
+  },
+  "notifications": {
+    "header_link": "Notifications",
+    "unread_sr": "{count} non lue(s)",
+    "unread_label": "Non lue :",
+    "title": "Notifications",
+    "lead": "Les non lues apparaissent en premier ; les ouvrir les marque comme lues.",
+    "mark_all_read": "Tout marquer comme lu",
+    "empty_title": "Aucune notification",
+    "empty_body": "Vous serez prévenu ici de l'avancement des réclamations.",
+    "types": {
+      "claim_submitted": "Nouvelle réclamation de {matricule} sur {subject_code}.",
+      "claim_in_review": "Votre réclamation sur {subject_code} est prise en charge.",
+      "claim_accepted": "Votre réclamation sur {subject_code} est acceptée : nouvelle note {new_value} (ancienne {old_value}).",
+      "claim_rejected": "Votre réclamation sur {subject_code} est rejetée. Consultez la réponse."
+    }
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "app": {
+    "name": "Grade Claims Registry",
+    "subtitle": "Bachelor's Program — Grade Tracking and Claims",
+    "skip_to_content": "Skip to main content"
+  },
+  "common": {
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "back_home": "Back to home",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "edit": "Edit",
+      "delete": "Delete",
+      "label": "Actions",
+      "back_to_list": "Back to list"
+    },
+    "labels": {
+      "language": "Language",
+      "theme": "Theme",
+      "role": "Role",
+      "account": "Account",
+      "required_indicator": "Required field"
+    },
+    "select_placeholder": "Choose…",
+    "delete": {
+      "title": "Confirm deletion",
+      "question": "Permanently delete:",
+      "irreversible": "This action cannot be undone.",
+      "success": "“{name}” has been deleted.",
+      "protected": "Cannot delete: {count} item(s) depend on “{name}”."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "status": "Page {page} of {total}"
+    },
+    "empty_filtered_title": "No results for these filters",
+    "empty_filtered_body": "Change or reset the filters."
+  },
+  "preferences": {
+    "language": {
+      "selector_label": "Language selection",
+      "fr": "FR",
+      "en": "EN",
+      "fr_name": "French",
+      "en_name": "English",
+      "switch_to_en": "Switch to English",
+      "switch_to_fr": "Switch to French"
+    },
+    "theme": {
+      "toggle_label": "Toggle display theme",
+      "dark": "Dark",
+      "light": "Light",
+      "switch_to_light": "Switch to light theme",
+      "switch_to_dark": "Switch to dark theme"
+    }
+  },
+  "roles": {
+    "student": "Student",
+    "admin": "Administration"
+  },
+  "nav": {
+    "primary_label": "Primary navigation",
+    "sidebar_label": "Administration navigation",
+    "user_menu_label": "User menu",
+    "student": {
+      "dashboard": "Dashboard",
+      "grades": "My grades",
+      "claims": "My claims",
+      "notifications": "Notifications"
+    },
+    "admin": {
+      "dashboard": "Dashboard",
+      "academics": "Academic structure",
+      "accounts": "Accounts",
+      "grades": "Grades",
+      "claims": "Claims",
+      "notifications": "Notifications",
+      "years": "Academic years",
+      "programs": "Programs",
+      "subjects": "Subjects",
+      "operations": "Management",
+      "students": "Students",
+      "imports": "Imports",
+      "admins": "Administrators",
+      "settings": "Settings"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "heading": "Portal access",
+      "lead": "Sign in with your student registration number or your staff email address.",
+      "identifier_label": "Identifier (registration number or email)",
+      "identifier_help": "Student example: 21L0042 — Administration: email address.",
+      "password_label": "Password",
+      "submit": "Sign in",
+      "invalid_credentials": "Incorrect identifier or password.",
+      "inactive_account": "This account is disabled. Please contact administration.",
+      "already_authenticated": "You are already signed in.",
+      "panel": {
+        "eyebrow": "Bachelor's cycle",
+        "lead": "Check your grades and submit a claim during the open period. Each request is tracked until a decision is made.",
+        "step1_title": "Check your grades",
+        "step1_body": "Grades for the current year, grouped by semester.",
+        "step2_title": "Submit a claim",
+        "step2_body": "A precise reason and, if needed, supporting files (PDF, JPG or PNG).",
+        "step3_title": "Follow the decision",
+        "step3_body": "In review, accepted or rejected: you are notified at every step."
+      },
+      "help": {
+        "title": "Need help?",
+        "first_title": "First sign-in",
+        "first_body": "Use the temporary password given by the administration; you will have to change it right away.",
+        "forgot_title": "Forgotten password",
+        "forgot_body": "Contact the registrar's office: an administrator can reset your password.",
+        "window_title": "Claim periods",
+        "window_body": "A claim is only possible during the open period of the semester concerned, once per grade.",
+        "privacy_title": "Privacy",
+        "privacy_body": "Your attachments are only visible to you and the administration; no email is ever sent."
+      }
+    },
+    "logout": {
+      "submit": "Sign out",
+      "success": "You have been signed out."
+    },
+    "password_change": {
+      "title": "Change password",
+      "heading": "Update your password",
+      "lead": "Choose a new password of at least 8 characters.",
+      "forced_notice": "For security reasons, you must change your password before continuing.",
+      "current_password_label": "Current password",
+      "new_password_label": "New password",
+      "confirm_password_label": "Confirm new password",
+      "new_password_help": "Minimum 8 characters, different from your identifier.",
+      "submit": "Save password",
+      "wrong_current_password": "The current password is incorrect.",
+      "mismatch": "The two new passwords do not match.",
+      "same_as_current": "The new password must be different from the current password.",
+      "too_short": "The password must contain at least {min_length} characters.",
+      "too_similar": "The password is too similar to your identifier.",
+      "too_common": "This password is too common.",
+      "entirely_numeric": "The password cannot be entirely numeric.",
+      "invalid_password": "This password does not meet security requirements.",
+      "success": "Your password has been updated."
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "form_error_summary": "Please correct the errors indicated below.",
+    "invalid": "Enter a valid value.",
+    "max_length": "This value is too long.",
+    "invalid_choice": "Select one of the available values.",
+    "out_of_range": "This value is outside the allowed range."
+  },
+  "dashboard": {
+    "student": {
+      "title": "Student dashboard",
+      "heading": "Student workspace",
+      "subtitle": "Bachelor's program — Semesters S1 to S6",
+      "empty_title": "No academic data available yet",
+      "empty_body": "Academic years, courses, and grade transcripts will be published shortly by administration.",
+      "session_card_title": "Session details",
+      "identifier_label": "Registration ID",
+      "timezone_label": "Timezone",
+      "local_time_label": "Server date",
+      "sample_scale_label": "Grading scale"
+    },
+    "admin": {
+      "title": "Administration dashboard",
+      "heading": "Bachelor's program administration",
+      "subtitle": "Academic configuration, grades, and claims processing",
+      "empty_title": "Foundation ready for configuration",
+      "empty_body": "Modules for academic years, tracks, courses, grades, and claims will be added in upcoming stages.",
+      "session_card_title": "System status",
+      "identifier_label": "Signed-in account",
+      "timezone_label": "Timezone",
+      "local_time_label": "Server date",
+      "sample_scale_label": "Grading scale"
+    },
+    "coming_soon_note": "Section scheduled for upcoming stages.",
+    "current_year_label": "Current year",
+    "claim_window_label": "Claims",
+    "no_current_year": "None",
+    "claim_open_until": "{term} open until {date}",
+    "no_open_claim": "No open period"
+  },
+  "errors": {
+    "403": {
+      "code": "403",
+      "title": "Access denied",
+      "heading": "Unauthorized access",
+      "message": "You do not have permission to view this page."
+    },
+    "404": {
+      "code": "404",
+      "title": "Page not found",
+      "heading": "Resource not found",
+      "message": "The requested page does not exist or has been moved."
+    },
+    "500": {
+      "code": "500",
+      "title": "Server error",
+      "heading": "Internal server error",
+      "message": "An unexpected error occurred. Please try again later."
+    }
+  },
+  "format": {
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "date_long": "{month} {day}, {year}",
+    "datetime_long": "{date} at {hour}:{minute}",
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "relative": {
+      "just_now": "just now",
+      "minutes_one": "{n} minute ago",
+      "minutes_other": "{n} minutes ago",
+      "hours_one": "{n} hour ago",
+      "hours_other": "{n} hours ago",
+      "days_one": "{n} day ago",
+      "days_other": "{n} days ago"
+    }
+  },
+  "admin_site": {
+    "fieldsets": {
+      "role_preferences": "Role and preferences",
+      "permissions": "Permissions",
+      "dates": "Dates"
+    }
+  },
+  "cli": {
+    "seed": {
+      "debug_only": "Development-only command (DEBUG=True).",
+      "done": "Test accounts ready: {admin} (admin) and {student} (student)."
+    },
+    "demo": {
+      "not_empty": "The database already contains data: run again with --reset to empty it first.",
+      "done": "Demo data loaded: year {year}, {grades} grades.",
+      "window": "Claim period open: semester {rank}, until {date}.",
+      "claims": "Claims: {submitted} submitted, {in_review} in review, {accepted} accepted, {rejected} rejected.",
+      "credentials": "Credentials (shared password: {password}):"
+    }
+  },
+  "academics": {
+    "claim_status": {
+      "upcoming": "Upcoming",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "year": {
+      "list_title": "Academic years",
+      "list_lead": "Each year has two semesters and their claim periods.",
+      "create": "New year",
+      "create_title": "New academic year",
+      "edit_title": "Edit year",
+      "form_lead": "The year and its two semesters are saved together.",
+      "section_title": "Year",
+      "period": "Period",
+      "current_marker": "Current year",
+      "set_current": "Set as current",
+      "empty_title": "No academic year",
+      "empty_body": "Create the first year to define semesters and claim periods.",
+      "delete_warning": "Both semesters of this year will be deleted with it.",
+      "fields": {
+        "label": "Label",
+        "label_help": "Format YYYY-YYYY, for example 2026-2027.",
+        "start_date": "Year start",
+        "end_date": "Year end"
+      },
+      "errors": {
+        "label_taken": "A year with this label already exists.",
+        "label_format": "The label must follow the YYYY-YYYY format with two consecutive years.",
+        "dates_order": "The end date must be after the start date.",
+        "current_taken": "Only one year can be the current year."
+      },
+      "messages": {
+        "created": "Year {label} has been created.",
+        "updated": "Year {label} has been updated.",
+        "set_current": "{label} is now the current year.",
+        "protected": "Cannot delete: {count} item(s) depend on year “{name}”."
+      }
+    },
+    "term": {
+      "rank_1": "Semester 1",
+      "rank_2": "Semester 2",
+      "claim_window": "Claim period",
+      "claim_window_s1": "S1 claims",
+      "claim_window_s2": "S2 claims",
+      "fields": {
+        "start_date": "Semester start",
+        "end_date": "Semester end",
+        "claim_start": "Claims open",
+        "claim_end": "Claims close",
+        "claim_end_help": "Inclusive until 11:59 pm (Douala time). May extend past the end of the semester."
+      },
+      "errors": {
+        "dates_order": "The semester end must be after its start.",
+        "claim_order": "Claims cannot close before they open.",
+        "claim_before_start": "Claims cannot open before the semester starts.",
+        "rank_taken": "This semester already exists for this year.",
+        "rank_invalid": "The semester rank must be 1 or 2.",
+        "outside_year": "The semester must fall within the year's dates.",
+        "second_before_first": "Semester 2 must start after semester 1 ends.",
+        "claim_overlap": "The semester 2 claim period must start after the semester 1 claim period closes."
+      }
+    },
+    "program": {
+      "list_title": "Programs",
+      "list_lead": "Program codes prefix subject codes.",
+      "create": "New program",
+      "create_title": "New program",
+      "edit_title": "Edit program",
+      "subject_count": "Subjects",
+      "view_subjects": "View subjects",
+      "empty_title": "No program",
+      "empty_body": "Create a program before adding subjects.",
+      "fields": {
+        "code": "Code",
+        "code_help": "2 to 5 uppercase letters, for example INF.",
+        "name": "Name"
+      },
+      "errors": {
+        "code": "The code must be 2 to 5 uppercase letters.",
+        "code_taken": "This program code is already in use."
+      },
+      "messages": {
+        "created": "Program {code} has been created.",
+        "updated": "Program {code} has been updated.",
+        "protected": "Cannot delete: program “{name}” has {count} subject(s). Delete them first."
+      }
+    },
+    "subject": {
+      "list_title": "Subjects",
+      "list_lead": "The code is computed: program, level, number, cursus semester (INF 345 = level 3, subject 4, S5).",
+      "create": "New subject",
+      "create_title": "New subject",
+      "edit_title": "Edit subject",
+      "form_lead": "The level is derived from the cursus semester.",
+      "count": "{count} subject(s)",
+      "semester_option": "Semester {n}",
+      "level_option": "Level {n}",
+      "semester_short": "S{n}",
+      "empty_title": "No subject",
+      "empty_body": "Add the subjects of each program, semester by semester.",
+      "empty_filtered_title": "No subject matches these filters",
+      "empty_filtered_body": "Change or reset the filters.",
+      "filters": {
+        "label": "Filter subjects",
+        "all": "All",
+        "apply": "Filter",
+        "reset": "Reset"
+      },
+      "fields": {
+        "code": "Code",
+        "program": "Program",
+        "level": "Level",
+        "cursus_semester": "Cursus semester",
+        "cursus_semester_short": "Semester",
+        "cursus_semester_help": "S1 and S2: level 1, S3 and S4: level 2, S5 and S6: level 3.",
+        "number": "Number",
+        "title": "Title",
+        "term": "Semester of the year"
+      },
+      "errors": {
+        "slot_taken": "A subject of this program already has this number for this semester.",
+        "level_mismatch": "The level does not match the cursus semester.",
+        "semester_range": "The cursus semester must be between 1 and 6.",
+        "number_range": "The number must be between 1 and 6.",
+        "code_format": "Invalid subject code “{code}”: expected format “INF 345”.",
+        "code_inconsistent": "Inconsistent subject code “{code}”: the level does not match the semester, or a digit is out of range.",
+        "code_unknown": "No subject matches code “{code}”."
+      },
+      "messages": {
+        "created": "Subject {code} has been created.",
+        "updated": "Subject {code} has been updated.",
+        "protected": "Cannot delete: {count} item(s) depend on subject “{name}”."
+      }
+    }
+  },
+  "people": {
+    "errors": {
+      "level": "The level must be between 1 and 3.",
+      "reset_self": "Use the “Change password” page for your own account.",
+      "deactivate_self": "You cannot deactivate your own account.",
+      "last_admin": "Not allowed: at least one active administrator must always remain.",
+      "matricule_format": "The registration number must contain 3 to 20 uppercase letters or digits.",
+      "identifier_taken": "This identifier is already in use.",
+      "email_invalid": "Enter a valid email address."
+    },
+    "fields": {
+      "last_name": "Last name",
+      "first_name": "First name",
+      "program": "Program",
+      "level": "Level",
+      "matricule": "Registration number",
+      "matricule_help": "Uppercase letters and digits, for example 21L0042.",
+      "email": "Email address",
+      "email_help": "Only used as a sign-in identifier: no message is ever sent.",
+      "identifier": "Identifier",
+      "name": "Name",
+      "status": "Status"
+    },
+    "filters": {
+      "search": "Search",
+      "search_placeholder": "Registration number or name"
+    },
+    "messages": {
+      "student_updated": "Student {matricule} has been updated.",
+      "activated": "Account {identifier} has been activated.",
+      "deactivated": "Account {identifier} has been deactivated."
+    },
+    "credentials": {
+      "title": "Initial credentials",
+      "once_notice": "This password is shown only once. It is neither stored in clear nor sent: hand it to the person now.",
+      "password": "Temporary password",
+      "must_change": "It must be changed at first sign-in."
+    },
+    "students": {
+      "list_title": "Students",
+      "list_lead": "Student accounts, program and level.",
+      "create": "New student",
+      "empty_title": "No student",
+      "empty_body": "Create students one by one or import them from a CSV file.",
+      "edit_title": "Edit student",
+      "create_title": "New student",
+      "create_lead": "A temporary password will be generated and shown only once."
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Deactivated",
+      "must_change": "Password change pending"
+    },
+    "actions": {
+      "reset_password": "Reset password",
+      "deactivate": "Deactivate",
+      "activate": "Reactivate"
+    },
+    "admins": {
+      "list_title": "Administrators",
+      "list_lead": "Accounts with access to administration.",
+      "create": "New administrator",
+      "you": "(you)",
+      "rules": "Administrators cannot deactivate themselves, at least one active administrator always remains, and no account is ever deleted.",
+      "create_title": "New administrator",
+      "create_lead": "A temporary password will be generated and shown only once."
+    }
+  },
+  "grades": {
+    "errors": {
+      "duplicate": "A grade already exists for this student, subject and year.",
+      "range": "The grade must be between 0 and 20.",
+      "subject_mismatch": "Subject {code} does not match the program or level of student {matricule}.",
+      "invalid": "Enter a number, for example 12.5.",
+      "too_many_decimals": "Two decimal places at most.",
+      "unknown_student": "No student has registration number “{matricule}”."
+    },
+    "fields": {
+      "subject": "Subject",
+      "academic_year": "Academic year",
+      "value": "Grade out of 20",
+      "value_help": "Decimal comma or point, two decimal places at most."
+    },
+    "messages": {
+      "created": "Grade saved: {code} for {matricule}.",
+      "updated": "Grade updated: {code} for {matricule}.",
+      "protected": "Cannot delete: a claim concerns this grade."
+    },
+    "list_title": "Grades",
+    "list_lead": "Grades out of 20, with a history of every change.",
+    "create": "Enter a grade",
+    "count": "{count} grade(s)",
+    "empty_title": "No grade",
+    "empty_body": "Enter grades one by one or import them from a CSV file.",
+    "create_title": "Enter a grade",
+    "create_lead": "The subject must match the student's program and level.",
+    "edit_title": "Edit grade",
+    "history": {
+      "title": "History",
+      "date": "Date",
+      "author": "Author",
+      "system": "System"
+    }
+  },
+  "imports": {
+    "title": "CSV imports",
+    "lead": "Each file is fully checked before anything is written; nothing is saved while an error remains.",
+    "expected_columns": "Expected columns:",
+    "kinds": {
+      "subjects": "Subject import",
+      "students": "Student import",
+      "grades": "Grade import"
+    },
+    "descriptions": {
+      "subjects": "Adds subjects to existing programs.",
+      "students": "Creates student accounts; initial passwords are provided once in a file.",
+      "grades": "Saves grades for the chosen year; an existing grade is refused unless updating is checked."
+    },
+    "errors": {
+      "too_large": "The file exceeds {max_mb} MB.",
+      "encoding": "The file must be UTF-8 encoded.",
+      "empty": "The file is empty.",
+      "missing_column": "Required column missing: {column}.",
+      "unknown_column": "Unknown column: {column}.",
+      "duplicate_column": "Duplicate column: {column}.",
+      "too_many_rows": "The file exceeds {max_rows} rows.",
+      "column_count": "Wrong number of values: {found} instead of {expected}.",
+      "malformed": "The CSV file is malformed.",
+      "no_rows": "The file has no data row.",
+      "required": "Value required.",
+      "too_long": "Value too long ({max} characters at most).",
+      "unknown_program": "Unknown program: “{code}”.",
+      "semester": "The cursus semester must be an integer from 1 to 6.",
+      "number": "The number must be an integer from 1 to 6.",
+      "level": "The level must be 1, 2 or 3.",
+      "duplicate_in_file": "Duplicate of line {line}.",
+      "grade_exists": "A grade already exists ({value}). Check “update existing grades” to replace it.",
+      "expired": "This preview has expired or was already used: upload the file again.",
+      "credentials_gone": "This credentials file was already downloaded or has expired (10 minutes)."
+    },
+    "actions": {
+      "update": "Update",
+      "create": "Create",
+      "start": "Import",
+      "template": "Download template",
+      "validate": "Check file",
+      "confirm": "Confirm import"
+    },
+    "fields": {
+      "file": "CSV file",
+      "file_help": "UTF-8, ; or , separator — 2 MB and 5000 rows at most.",
+      "update_existing": "Update existing grades"
+    },
+    "messages": {
+      "done": "Import complete: {created} created, {updated} updated."
+    },
+    "credentials": {
+      "title": "Initial credentials",
+      "body": "{count} account(s) created. The initial password file is ready.",
+      "once_notice": "This file can be downloaded only once, within 10 minutes, from this session.",
+      "download": "Download credentials"
+    },
+    "journal": {
+      "title": "Import log",
+      "date": "Date",
+      "user": "By",
+      "kind": "Type",
+      "file": "File",
+      "rows": "Rows",
+      "empty": "No import yet."
+    },
+    "preview": {
+      "title": "Preview",
+      "summary": "{valid} valid row(s), {errors} error(s).",
+      "blocked": "Fix the file and upload it again: the import is refused while any error remains.",
+      "errors_caption": "Errors",
+      "line": "Line",
+      "column": "Column",
+      "message": "Message",
+      "ready": "{count} row(s) ready to import.",
+      "valid_caption": "Valid rows",
+      "truncated": "Only the first 50 rows are shown."
+    },
+    "preview_columns": {
+      "code": "Code",
+      "title": "Title",
+      "matricule": "Registration number",
+      "last_name": "Last name",
+      "first_name": "First name",
+      "program_code": "Program",
+      "level": "Level",
+      "subject_code": "Subject",
+      "value_display": "Grade",
+      "action": "Operation"
+    }
+  },
+  "claims": {
+    "status": {
+      "submitted": "Submitted",
+      "in_review": "In review",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "errors": {
+      "invalid_transition": "This action is not possible in the claim's current state.",
+      "reason_length": "The reason must contain between {min} and {max} characters.",
+      "history_immutable": "A claim's history can be neither changed nor deleted.",
+      "too_many_files": "{max} files at most.",
+      "file_type": "“{name}”: only PDF, JPG and PNG files are accepted.",
+      "file_size": "“{name}” exceeds {max_mb} MB.",
+      "file_signature": "“{name}”: the content is not a PDF, JPG or PNG file.",
+      "not_found": "Claim or grade not found.",
+      "already_claimed": "A claim has already been submitted for this grade.",
+      "window_closed": "The claim period is closed.",
+      "wrong_year": "This grade does not belong to the year of the open claim period.",
+      "wrong_term": "This subject does not belong to the semester whose claim period is open.",
+      "forbidden": "Administrators only.",
+      "response_length": "The response must contain at least {min} characters.",
+      "new_value_required": "Enter the new grade.",
+      "same_value": "The new grade must differ from the old one."
+    },
+    "fields": {
+      "reason": "Reason",
+      "reason_help": "Explain precisely what seems wrong ({min} to {max} characters).",
+      "attachments": "Attachments",
+      "attachments_help": "Optional: {max} files at most, PDF, JPG or PNG, {max_mb} MB each.",
+      "response": "Response to the student",
+      "new_value": "New grade",
+      "status": "Status",
+      "term": "Semester",
+      "old_value": "Previous grade",
+      "current_value": "Grade",
+      "submitted_at": "Submitted on"
+    },
+    "messages": {
+      "submitted": "Your claim on {code} has been submitted.",
+      "taken": "Claim taken in review.",
+      "accepted": "Claim accepted: the grade has been updated.",
+      "rejected": "Claim rejected."
+    },
+    "actions": {
+      "view": "View",
+      "open": "Open",
+      "take": "Take in review",
+      "accept": "Accept",
+      "reject": "Reject"
+    },
+    "timeline": {
+      "title": "History",
+      "submitted": "Claim submitted",
+      "change": "{from} → {to}"
+    },
+    "detail_title": "Claim",
+    "student": {
+      "grades_title": "My grades",
+      "grades_lead": "Academic year {year}.",
+      "no_year": "No current academic year.",
+      "window_open": "Claims open for {term} until {date}.",
+      "no_window": "No claim period is currently open.",
+      "no_grades_title": "No grade",
+      "no_grades_body": "Your grades will appear here once published.",
+      "no_grades_term": "No grade for this semester.",
+      "claim_action": "Claim",
+      "already_claimed": "Claim submitted",
+      "window_closed": "Period closed",
+      "form_title": "New claim",
+      "form_lead": "One claim per grade; it cannot be changed once submitted.",
+      "submit": "Submit claim",
+      "grade_card": "Grade concerned",
+      "list_title": "My claims",
+      "list_lead": "Track your claims and the responses.",
+      "empty_title": "No claim",
+      "empty_body": "You can claim from “My grades” during an open period."
+    },
+    "admin": {
+      "list_title": "Claims",
+      "list_lead": "Queue, oldest first.",
+      "empty_title": "No claim",
+      "empty_body": "Claims submitted by students will appear here.",
+      "actions_title": "Processing",
+      "take_help": "Take the claim in review before deciding.",
+      "closed_help": "Decision made: the claim is closed."
+    }
+  },
+  "notifications": {
+    "header_link": "Notifications",
+    "unread_sr": "{count} unread",
+    "unread_label": "Unread:",
+    "title": "Notifications",
+    "lead": "Unread ones come first; opening one marks it as read.",
+    "mark_all_read": "Mark all as read",
+    "empty_title": "No notification",
+    "empty_body": "You will be told here how claims progress.",
+    "types": {
+      "claim_submitted": "New claim from {matricule} on {subject_code}.",
+      "claim_in_review": "Your claim on {subject_code} is being reviewed.",
+      "claim_accepted": "Your claim on {subject_code} was accepted: new grade {new_value} (previously {old_value}).",
+      "claim_rejected": "Your claim on {subject_code} was rejected. See the response."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{% if students %}
+<div class="overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "people.students.list_title" %}</caption>
+    <thead><tr>
+      <th scope="col">{% t "people.fields.matricule" %}</th>
+      <th scope="col">{% t "people.fields.name" %}</th>
+      <th scope="col">{% t "people.fields.program" %}</th>
+      <th scope="col" class="num">{% t "people.fields.level" %}</th>
+      <th scope="col">{% t "people.fields.status" %}</th>
+      <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td class="code whitespace-nowrap text-ink">{{ student.matricule }}</td>
+        <td>{{ student.full_name }}</td>
+        <td class="code">{{ student.program.code }}</td>
+        <td class="num">{{ student.level }}</td>
+        <td class="{% if student.user.is_active %}text-muted{% else %}text-danger{% endif %}">{% if student.user.is_active %}{% t "people.status.active" %}{% else %}{% t "people.status.inactive" %}{% endif %}{% if student.user.must_change_password %}<span class="block text-xs text-muted">{% t "people.status.must_change" %}</span>{% endif %}</td>
+        <td class="whitespace-nowrap text-right">
+          <div class="flex items-center justify-end gap-4">
+            <a href="{% url 'people:student_update' student.pk %}" class="text-sm">{% t "common.actions.edit" %}</a>
+            <form method="post" action="{% url 'people:reset_password' student.user.pk %}">{% csrf_token %}<button type="submit" class="btn-link">{% t "people.actions.reset_password" %}</button></form>
+            <form method="post" action="{% url 'people:set_active' student.user.pk %}">{% csrf_token %}
+              {% if student.user.is_active %}<input type="hidden" name="active" value="0"><button type="submit" class="btn-link text-danger">{% t "people.actions.deactivate" %}</button>
+              {% else %}<input type="hidden" name="active" value="1"><button type="submit" class="btn-link">{% t "people.actions.activate" %}</button>{% endif %}
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "components/pagination.html" %}
+{% elif is_filtered %}
+<section class="empty-state"><h2 class="empty-state-title">{% t "common.empty_filtered_title" %}</h2><p class="empty-state-body">{% t "common.empty_filtered_body" %}</p></section>
+{% else %}
+<section class="empty-state"><h2 class="empty-state-title">{% t "people.students.empty_title" %}</h2><p class="empty-state-body">{% t "people.students.empty_body" %}</p></section>
+{% endif %}

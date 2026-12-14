@@ -1,0 +1,45 @@
+{% if subjects %}
+<div class="overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "academics.subject.list_title" %}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{% t "academics.subject.fields.code" %}</th>
+        <th scope="col">{% t "academics.subject.fields.title" %}</th>
+        <th scope="col" class="num">{% t "academics.subject.fields.level" %}</th>
+        <th scope="col" class="num">{% t "academics.subject.fields.cursus_semester_short" %}</th>
+        <th scope="col">{% t "academics.subject.fields.term" %}</th>
+        <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for subject in subjects %}
+      <tr>
+        <td class="code whitespace-nowrap text-ink">{{ subject.code }}</td>
+        <td>{{ subject.title }}</td>
+        <td class="num">{{ subject.level }}</td>
+        <td class="num">{% t "academics.subject.semester_short" n=subject.cursus_semester %}</td>
+        <td class="text-muted">{% if subject.term_rank == 1 %}{% t "academics.term.rank_1" %}{% else %}{% t "academics.term.rank_2" %}{% endif %}</td>
+        <td class="whitespace-nowrap text-right">
+          <div class="flex justify-end gap-4">
+            <a href="{% url 'academics:subject_update' subject.pk %}" class="text-sm">{% t "common.actions.edit" %}</a>
+            <a href="{% url 'academics:subject_delete' subject.pk %}" class="text-sm text-danger">{% t "common.actions.delete" %}</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="mt-3 text-xs text-muted">{% t "academics.subject.count" count=subjects|length %}</p>
+{% elif is_filtered %}
+<section class="empty-state">
+  <h2 class="empty-state-title">{% t "academics.subject.empty_filtered_title" %}</h2>
+  <p class="empty-state-body">{% t "academics.subject.empty_filtered_body" %}</p>
+</section>
+{% else %}
+<section class="empty-state">
+  <h2 class="empty-state-title">{% t "academics.subject.empty_title" %}</h2>
+  <p class="empty-state-body">{% t "academics.subject.empty_body" %}</p>
+</section>
+{% endif %}

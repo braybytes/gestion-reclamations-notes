@@ -1,0 +1,9 @@
+<dl class="text-sm">
+  <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "grades.fields.subject" %}</dt><dd class="text-right"><span class="code">{{ claim.grade.subject.code }}</span> {{ claim.grade.subject.title }}</dd></div>
+  <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "grades.fields.academic_year" %}</dt><dd class="code">{{ claim.grade.academic_year.label }}</dd></div>
+  <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "claims.fields.term" %}</dt><dd>{{ claim.term.get_rank_display }}</dd></div>
+  <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% if claim.old_value is not None %}{% t "claims.fields.old_value" %}{% else %}{% t "claims.fields.current_value" %}{% endif %}</dt><dd class="code">{% if claim.old_value is not None %}{{ claim.old_value|fmt_number:2 }}{% else %}{{ claim.grade.value|fmt_number:2 }}{% endif %}</dd></div>
+  {% if claim.new_value is not None %}<div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "claims.fields.new_value" %}</dt><dd class="code text-ok">{{ claim.new_value|fmt_number:2 }}</dd></div>{% endif %}
+  <div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-muted">{% t "claims.fields.submitted_at" %}</dt><dd class="text-right">{{ claim.submitted_at|fmt_datetime }}</dd></div>
+  <div class="flex justify-between gap-4 py-2"><dt class="text-muted">{% t "claims.fields.status" %}</dt><dd>{% include "claims/partials/status_text.html" %}</dd></div>
+</dl>

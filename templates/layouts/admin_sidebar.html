@@ -1,0 +1,25 @@
+<nav class="js-reveal w-full shrink-0 md:w-56" aria-label="{% t 'nav.sidebar_label' %}">
+  <ul class="flex flex-col border-l border-line">
+    <li><a href="{% url 'core:admin_dashboard' %}" class="nav-link -ml-px" {% if request.resolver_match.url_name == 'admin_dashboard' %}aria-current="page"{% endif %}>{% t "nav.admin.dashboard" %}</a></li>
+    <li><a href="{% url 'claims:admin_list' %}" class="nav-link -ml-px" {% if nav_section == 'claims' %}aria-current="page"{% endif %}>{% t "nav.admin.claims" %}</a></li>
+  </ul>
+
+  <p class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wider text-muted">{% t "nav.admin.operations" %}</p>
+  <ul class="flex flex-col border-l border-line">
+    <li><a href="{% url 'grades:grade_list' %}" class="nav-link -ml-px" {% if nav_section == 'grades' %}aria-current="page"{% endif %}>{% t "nav.admin.grades" %}</a></li>
+    <li><a href="{% url 'people:student_list' %}" class="nav-link -ml-px" {% if nav_section == 'students' %}aria-current="page"{% endif %}>{% t "nav.admin.students" %}</a></li>
+    <li><a href="{% url 'imports:index' %}" class="nav-link -ml-px" {% if nav_section == 'imports' %}aria-current="page"{% endif %}>{% t "nav.admin.imports" %}</a></li>
+  </ul>
+
+  <p class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wider text-muted">{% t "nav.admin.academics" %}</p>
+  <ul class="flex flex-col border-l border-line">
+    <li><a href="{% url 'academics:year_list' %}" class="nav-link -ml-px" {% if nav_section == 'years' %}aria-current="page"{% endif %}>{% t "nav.admin.years" %}</a></li>
+    <li><a href="{% url 'academics:program_list' %}" class="nav-link -ml-px" {% if nav_section == 'programs' %}aria-current="page"{% endif %}>{% t "nav.admin.programs" %}</a></li>
+    <li><a href="{% url 'academics:subject_list' %}" class="nav-link -ml-px" {% if nav_section == 'subjects' %}aria-current="page"{% endif %}>{% t "nav.admin.subjects" %}</a></li>
+  </ul>
+
+  <p class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wider text-muted">{% t "nav.admin.settings" %}</p>
+  <ul class="flex flex-col border-l border-line">
+    <li><a href="{% url 'people:admin_list' %}" class="nav-link -ml-px" {% if nav_section == 'admins' %}aria-current="page"{% endif %}>{% t "nav.admin.admins" %}</a></li>
+  </ul>
+</nav>

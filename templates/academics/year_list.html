@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{% t "academics.year.list_title" %}{% endblock %}
+{% block content %}
+{% url 'academics:year_create' as create_url %}
+{% include "components/page_header.html" with title_key="academics.year.list_title" lead_key="academics.year.list_lead" action_url=create_url action_key="academics.year.create" %}
+
+{% if rows %}
+<div class="mt-8 overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">{% t "academics.year.list_title" %}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{% t "academics.year.fields.label" %}</th>
+        <th scope="col">{% t "academics.year.period" %}</th>
+        <th scope="col">{% t "academics.term.claim_window_s1" %}</th>
+        <th scope="col">{% t "academics.term.claim_window_s2" %}</th>
+        <th scope="col"><span class="sr-only">{% t "common.actions.label" %}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      {% with year=row.year %}
+      <tr>
+        <td>
+          <span class="code whitespace-nowrap text-ink">{{ year.label }}</span>
+          {% if year.is_current %}<span class="mt-0.5 block text-xs text-accent">{% t "academics.year.current_marker" %}</span>{% endif %}
+        </td>
+        <td class="text-muted">{{ year.start_date|fmt_date }} – {{ year.end_date|fmt_date }}</td>
+        {% for item in row.terms %}
+        <td>
+          <span class="block">{{ item.term.claim_start|fmt_date }} – {{ item.term.claim_end|fmt_date }}</span>
+          <span class="block text-xs {% if item.status == 'open' %}text-ok{% else %}text-muted{% endif %}">{% if item.status == 'open' %}{% t "academics.claim_status.open" %}{% elif item.status == 'upcoming' %}{% t "academics.claim_status.upcoming" %}{% else %}{% t "academics.claim_status.closed" %}{% endif %}</span>
+        </td>
+        {% endfor %}
+        <td class="whitespace-nowrap text-right">
+          <div class="flex items-center justify-end gap-4">
+            {% if not year.is_current %}
+            <form method="post" action="{% url 'academics:year_set_current' year.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn-link">{% t "academics.year.set_current" %}</button>
+            </form>
+            {% endif %}
+            <a href="{% url 'academics:year_update' year.pk %}" class="text-sm">{% t "common.actions.edit" %}</a>
+            <a href="{% url 'academics:year_delete' year.pk %}" class="text-sm text-danger">{% t "common.actions.delete" %}</a>
+          </div>
+        </td>
+      </tr>
+      {% endwith %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<section class="empty-state mt-8">
+  <h2 class="empty-state-title">{% t "academics.year.empty_title" %}</h2>
+  <p class="empty-state-body">{% t "academics.year.empty_body" %}</p>
+  <p class="mt-4"><a href="{{ create_url }}" class="btn-secondary">{% t "academics.year.create" %}</a></p>
+</section>
+{% endif %}
+{% endblock %}

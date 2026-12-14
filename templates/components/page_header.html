@@ -1,0 +1,8 @@
+{# Usage: {% include "components/page_header.html" with title_key="..." lead_key="..." action_url=... action_key="..." %} #}
+<header class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+  <div>
+    <h1 class="text-3xl">{% t title_key %}</h1>
+    {% if lead_key %}<p class="mt-1 text-muted">{% t lead_key %}</p>{% endif %}
+  </div>
+  {% if action_url %}<a href="{{ action_url }}" class="btn-primary">{% t action_key %}</a>{% endif %}
+</header>

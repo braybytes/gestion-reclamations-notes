@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{% with key="imports.kinds."|add:kind %}{% t key %}{% endwith %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <p class="text-sm"><a href="{% url 'imports:index' %}">{% t "imports.title" %}</a></p>
+  <h1 class="mt-1 text-3xl">{% with key="imports.kinds."|add:kind %}{% t key %}{% endwith %}</h1>
+  <p class="mt-1 text-muted">{% with key="imports.descriptions."|add:kind %}{% t key %}{% endwith %}</p>
+  <p class="mt-2 text-sm text-muted">{% t "imports.expected_columns" %} <span class="code">{{ columns|join:";" }}</span> · <a href="{% url 'imports:template' kind %}">{% t "imports.actions.template" %}</a></p>
+</header>
+
+<form method="post" enctype="multipart/form-data" class="mt-8 flex max-w-xl flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "components/form_errors.html" %}
+  {% include "components/field.html" with field=form.file %}
+  {% if form.academic_year %}
+  <div class="max-w-xs">{% include "components/field.html" with field=form.academic_year %}</div>
+  <div class="flex items-center gap-3">
+    <input type="checkbox" name="{{ form.update_existing.html_name }}" id="{{ form.update_existing.id_for_label }}" class="h-4 w-4 accent-accent" {% if form.update_existing.value %}checked{% endif %}>
+    <label for="{{ form.update_existing.id_for_label }}" class="text-sm text-ink">{{ form.update_existing.label }}</label>
+  </div>
+  {% endif %}
+  <div class="pt-2"><button type="submit" class="btn-secondary">{% t "imports.actions.validate" %}</button></div>
+</form>
+
+{% if report %}
+<section class="mt-12 border-t border-line pt-8" aria-labelledby="preview-title">
+  <h2 id="preview-title" class="text-xl">{% t "imports.preview.title" %}</h2>
+  <p class="mt-2 text-sm text-muted">{% t "imports.preview.summary" valid=report.valid_rows|length errors=report.issues|length %}</p>
+
+  {% if report.issues %}
+  <p class="status-error mt-6" role="alert">{% t "imports.preview.blocked" %}</p>
+  <div class="mt-4 overflow-x-auto">
+    <table class="table">
+      <caption>{% t "imports.preview.errors_caption" %}</caption>
+      <thead><tr><th scope="col" class="num">{% t "imports.preview.line" %}</th><th scope="col">{% t "imports.preview.column" %}</th><th scope="col">{% t "imports.preview.message" %}</th></tr></thead>
+      <tbody>
+        {% for issue in report.issues %}
+        <tr><td class="num">{% if issue.line %}{{ issue.line }}{% endif %}</td><td class="code">{{ issue.column }}</td><td class="text-danger">{{ issue.message }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <form method="post" action="{% url 'imports:confirm' kind %}" class="mt-6 flex flex-wrap items-center gap-4">
+    {% csrf_token %}
+    <input type="hidden" name="token" value="{{ token }}">
+    <p class="status-ok">{% t "imports.preview.ready" count=report.valid_rows|length %}</p>
+    <button type="submit" class="btn-primary">{% t "imports.actions.confirm" %}</button>
+  </form>
+  {% endif %}
+
+  {% if preview_rows %}
+  <div class="mt-8 overflow-x-auto">
+    <table class="table">
+      <caption>{% t "imports.preview.valid_caption" %}</caption>
+      <thead><tr><th scope="col" class="num">{% t "imports.preview.line" %}</th>{% for column in preview_columns %}<th scope="col">{% with key="imports.preview_columns."|add:column %}{% t key %}{% endwith %}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for line, values in preview_rows %}
+        <tr><td class="num">{{ line }}</td>{% for value in values %}<td>{{ value }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if report.valid_rows|length > 50 %}<p class="mt-2 text-xs text-muted">{% t "imports.preview.truncated" %}</p>{% endif %}
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

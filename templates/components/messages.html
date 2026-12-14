@@ -1,0 +1,7 @@
+{% if messages %}
+  <div class="mb-8 flex flex-col gap-2" role="status">
+    {% for message in messages %}
+      <p class="{% if message.level_tag == 'success' %}status-ok{% elif message.level_tag == 'error' %}status-error{% else %}status-info{% endif %}">{{ message }}</p>
+    {% endfor %}
+  </div>
+{% endif %}

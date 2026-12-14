@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% t "grades.list_title" %}{% endblock %}
+{% block content %}
+{% url 'grades:grade_create' as create_url %}
+{% include "components/page_header.html" with title_key="grades.list_title" lead_key="grades.list_lead" action_url=create_url action_key="grades.create" %}
+{% url 'grades:grade_list' as list_url %}
+<form method="get" action="{{ list_url }}" class="mt-8 flex flex-wrap items-end gap-4" role="search"
+      hx-get="{{ list_url }}" hx-target="#results" hx-trigger="change, keyup changed delay:400ms from:input[type=search]">
+  <div class="w-40">{% include "components/field.html" with field=filter_form.academic_year %}</div>
+  <div class="w-48">{% include "components/field.html" with field=filter_form.program %}</div>
+  <div class="w-36">{% include "components/field.html" with field=filter_form.level %}</div>
+  <div class="w-64">{% include "components/field.html" with field=filter_form.subject %}</div>
+  <div class="w-40">{% include "components/field.html" with field=filter_form.matricule %}</div>
+  {% include "components/filter_actions.html" with reset_url=list_url %}
+</form>
+<div id="results" class="mt-8" aria-live="polite">{% include "grades/partials/grade_table.html" %}</div>
+{% endblock %}

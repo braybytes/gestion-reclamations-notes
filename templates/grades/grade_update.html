@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% t "grades.edit_title" %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <h1 class="text-3xl">{% t "grades.edit_title" %}</h1>
+  <p class="mt-1"><span class="code">{{ object.student.matricule }}</span> · {{ object.student.full_name }} · <span class="code">{{ object.subject.code }}</span> {{ object.subject.title }} · <span class="code">{{ object.academic_year.label }}</span></p>
+</header>
+<div class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+  <form method="post" class="flex flex-col gap-5" novalidate>
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    <div class="max-w-[10rem]">{% include "components/field.html" with field=form.value %}</div>
+    <div class="flex gap-3 pt-2">
+      <button type="submit" class="btn-primary">{% t "common.actions.save" %}</button>
+      <a href="{% url 'grades:grade_list' %}" class="btn-secondary">{% t "common.actions.cancel" %}</a>
+    </div>
+  </form>
+  <section aria-labelledby="history-title">
+    <h2 id="history-title" class="text-lg">{% t "grades.history.title" %}</h2>
+    <table class="table mt-3">
+      <thead><tr><th scope="col">{% t "grades.history.date" %}</th><th scope="col">{% t "grades.history.author" %}</th><th scope="col" class="num">{% t "grades.fields.value" %}</th></tr></thead>
+      <tbody>
+        {% for record in history %}
+        <tr><td>{{ record.history_date|fmt_datetime }}</td><td class="code">{% if record.history_user %}{{ record.history_user.identifier }}{% else %}{% t "grades.history.system" %}{% endif %}</td><td class="num">{{ record.value|fmt_number:2 }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

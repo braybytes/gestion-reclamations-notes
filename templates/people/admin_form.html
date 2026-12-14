@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% t "people.admins.create_title" %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <h1 class="text-3xl">{% t "people.admins.create_title" %}</h1>
+  <p class="mt-1 text-muted">{% t "people.admins.create_lead" %}</p>
+</header>
+<form method="post" class="mt-8 flex max-w-md flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "components/form_errors.html" %}
+  {% include "components/field.html" with field=form.email %}
+  <div class="flex gap-3 pt-2">
+    <button type="submit" class="btn-primary">{% t "common.actions.save" %}</button>
+    <a href="{% url 'people:admin_list' %}" class="btn-secondary">{% t "common.actions.cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

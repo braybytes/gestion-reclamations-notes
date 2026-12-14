@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if object.pk %}{% t "people.students.edit_title" %}{% else %}{% t "people.students.create_title" %}{% endif %}{% endblock %}
+{% block content %}
+<header class="border-b border-line pb-6">
+  <h1 class="text-3xl">{% if object.pk %}{% t "people.students.edit_title" %} <span class="code">{{ object.matricule }}</span>{% else %}{% t "people.students.create_title" %}{% endif %}</h1>
+  {% if not object.pk %}<p class="mt-1 text-muted">{% t "people.students.create_lead" %}</p>{% endif %}
+</header>
+<form method="post" class="mt-8 flex max-w-xl flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "components/form_errors.html" %}
+  {% if form.matricule %}<div class="max-w-xs">{% include "components/field.html" with field=form.matricule %}</div>{% endif %}
+  <div class="grid gap-5 sm:grid-cols-2">
+    {% include "components/field.html" with field=form.last_name %}
+    {% include "components/field.html" with field=form.first_name %}
+  </div>
+  <div class="grid gap-5 sm:grid-cols-2">
+    {% include "components/field.html" with field=form.program %}
+    {% include "components/field.html" with field=form.level %}
+  </div>
+  <div class="flex gap-3 pt-2">
+    <button type="submit" class="btn-primary">{% t "common.actions.save" %}</button>
+    <a href="{% url 'people:student_list' %}" class="btn-secondary">{% t "common.actions.cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

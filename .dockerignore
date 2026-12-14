@@ -1,0 +1,13 @@
+.venv/
+.env
+.git/
+.claude/
+.pytest_cache/
+.ruff_cache/
+.django_tailwind_cli/
+**/__pycache__/
+*.sqlite3
+db.sqlite3
+staticfiles/
+private_media/
+htmlcov/

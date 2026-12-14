@@ -1,0 +1,18 @@
+<section aria-labelledby="reason-title">
+  <h2 id="reason-title" class="text-lg">{% t "claims.fields.reason" %}</h2>
+  <p class="mt-3 whitespace-pre-line">{{ claim.reason }}</p>
+  {% with files=claim.attachments.all %}
+  {% if files %}
+  <h3 class="mt-6 text-base">{% t "claims.fields.attachments" %}</h3>
+  <ul class="mt-2 border-t border-line text-sm">
+    {% for file in files %}
+    <li class="flex justify-between gap-4 border-b border-line py-2"><a href="{% url 'claims:attachment' file.pk %}" class="break-all">{{ file.original_name }}</a><span class="whitespace-nowrap text-muted">{{ file.size|filesizeformat }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endwith %}
+  {% if claim.admin_response %}
+  <h3 class="mt-6 text-base">{% t "claims.fields.response" %}</h3>
+  <p class="mt-2 whitespace-pre-line">{{ claim.admin_response }}</p>
+  {% endif %}
+</section>
