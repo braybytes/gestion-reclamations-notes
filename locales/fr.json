@@ -255,6 +255,11 @@
       "window": "Période de réclamation ouverte : semestre {rank}, jusqu'au {date}.",
       "claims": "Réclamations : {submitted} déposées, {in_review} en cours, {accepted} acceptées, {rejected} rejetées.",
       "credentials": "Identifiants (mot de passe commun : {password}) :"
+    },
+    "admin": {
+      "skipped": "ADMIN_EMAIL ou ADMIN_PASSWORD absent : aucun administrateur créé.",
+      "exists": "L'administrateur {email} existe déjà : rien à faire.",
+      "created": "Administrateur {email} créé."
     }
   },
   "academics": {

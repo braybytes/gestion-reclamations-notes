@@ -255,6 +255,11 @@
       "window": "Claim period open: semester {rank}, until {date}.",
       "claims": "Claims: {submitted} submitted, {in_review} in review, {accepted} accepted, {rejected} rejected.",
       "credentials": "Credentials (shared password: {password}):"
+    },
+    "admin": {
+      "skipped": "ADMIN_EMAIL or ADMIN_PASSWORD missing: no administrator created.",
+      "exists": "Administrator {email} already exists: nothing to do.",
+      "created": "Administrator {email} created."
     }
   },
   "academics": {

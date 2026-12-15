@@ -1,0 +1,53 @@
+# Render Blueprint: web service (Docker) + managed PostgreSQL.
+# Render dashboard → New → Blueprint → select this repository.
+services:
+  - type: web
+    name: gestion-reclamations
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: reclamations-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: I18N_STRICT
+        value: "False"
+      # Render serves HTTPS and sends X-Forwarded-Proto: secure settings can stay on.
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+      - key: CSRF_COOKIE_SECURE
+        value: "True"
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+      - key: SECURE_HSTS_SECONDS
+        value: "3600"
+      - key: GUNICORN_WORKERS
+        value: "2"
+      # The *.onrender.com hostname is trusted automatically (RENDER_EXTERNAL_HOSTNAME).
+      # Add a custom domain here if you have one, e.g. reclamations.example.org
+      - key: ALLOWED_HOSTS
+        value: ""
+      - key: CSRF_TRUSTED_ORIGINS
+        value: ""
+      # First administrator, created once at start-up (asked when the Blueprint is created).
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    # Claim attachments need a persistent disk (paid plans only). Without it they are
+    # lost at every deploy or restart. On a paid plan, uncomment:
+    # disk:
+    #   name: private-media
+    #   mountPath: /app/private_media
+    #   sizeGB: 1
+
+databases:
+  - name: reclamations-db
+    plan: free
+    databaseName: reclamations
+    user: reclamations

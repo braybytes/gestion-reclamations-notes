@@ -97,7 +97,9 @@ Règles communes :
 docker compose up -d --build
 ```
 
-3. Créer le premier administrateur :
+3. Créer le premier administrateur, au choix :
+   - renseigner `ADMIN_EMAIL` et `ADMIN_PASSWORD` dans `.env` : le compte est créé au démarrage s'il n'existe pas (son mot de passe n'est jamais écrasé ensuite) ;
+   - ou en interactif :
 
 ```powershell
 docker compose exec web python manage.py createsuperuser
@@ -116,3 +118,18 @@ Les pièces jointes sont stockées dans le volume `private_media`. Elles ne sont
 - `nosniff` et `X-Frame-Options: DENY`.
 
 Le contrôle de santé (`/healthz`) vérifie la connexion à la base.
+
+## Déploiement sur Render
+
+Le fichier `render.yaml` décrit le service web (Docker) et la base PostgreSQL gérée.
+
+1. Sur Render : **New → Blueprint**, choisir ce dépôt GitHub.
+2. Render demande `ADMIN_EMAIL` et `ADMIN_PASSWORD` : ce sera le premier administrateur, créé au démarrage. `SECRET_KEY` est générée automatiquement et `DATABASE_URL` est reliée à la base.
+3. Une fois le site en ligne et le premier mot de passe changé, `ADMIN_PASSWORD` peut être supprimée des variables d'environnement.
+
+Le nom d'hôte `*.onrender.com` est accepté automatiquement. Pour un domaine personnalisé, l'ajouter dans `ALLOWED_HOSTS` et `CSRF_TRUSTED_ORIGINS` (`https://…`).
+
+Limites de l'offre gratuite :
+- le disque est éphémère : les pièces jointes des réclamations sont perdues à chaque déploiement ou redémarrage. Il faut un disque persistant (offre payante, section `disk` de `render.yaml`) ;
+- le service se met en veille après une période d'inactivité ; le premier accès suivant est lent ;
+- la base PostgreSQL gratuite a une durée de vie limitée : consulter les conditions de Render.
