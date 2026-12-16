@@ -10,13 +10,20 @@ SECRET_KEY = env("SECRET_KEY")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
-# Render (and similar hosts) expose the public hostname: trust it automatically.
-RENDER_EXTERNAL_HOSTNAME = env("RENDER_EXTERNAL_HOSTNAME", default="")
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
+# PaaS hosts expose the public hostname: trust it automatically.
+# Render: RENDER_EXTERNAL_HOSTNAME. Railway: RAILWAY_PUBLIC_DOMAIN.
+for _variable in ("RENDER_EXTERNAL_HOSTNAME", "RAILWAY_PUBLIC_DOMAIN"):
+    _host = env(_variable, default="")
+    if _host:
+        ALLOWED_HOSTS.append(_host)
+        CSRF_TRUSTED_ORIGINS.append(f"https://{_host}")
+# Railway sends its health checks with this Host header.
+if env("RAILWAY_ENVIRONMENT_NAME", default="") or env("RAILWAY_ENVIRONMENT", default=""):
+    ALLOWED_HOSTS.append("healthcheck.railway.app")
 if not ALLOWED_HOSTS:
-    raise ImproperlyConfigured("ALLOWED_HOSTS (or RENDER_EXTERNAL_HOSTNAME) must be set.")
+    raise ImproperlyConfigured(
+        "ALLOWED_HOSTS (or RENDER_EXTERNAL_HOSTNAME / RAILWAY_PUBLIC_DOMAIN) must be set."
+    )
 
 DATABASES = {
     "default": env.db("DATABASE_URL"),

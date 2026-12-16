@@ -46,3 +46,16 @@ def test_render_hostname_is_trusted(monkeypatch):
     prod = importlib.reload(importlib.import_module("config.settings.prod"))
     assert "reclamations.onrender.com" in prod.ALLOWED_HOSTS
     assert "https://reclamations.onrender.com" in prod.CSRF_TRUSTED_ORIGINS
+
+
+def test_railway_domain_and_healthcheck_are_trusted(monkeypatch):
+    monkeypatch.setenv("SECRET_KEY", "x" * 50)
+    monkeypatch.setenv("DATABASE_URL", "postgres://u:p@localhost:5432/db")
+    monkeypatch.setenv("ALLOWED_HOSTS", "")
+    monkeypatch.delenv("RENDER_EXTERNAL_HOSTNAME", raising=False)
+    monkeypatch.setenv("RAILWAY_PUBLIC_DOMAIN", "reclamations.up.railway.app")
+    monkeypatch.setenv("RAILWAY_ENVIRONMENT_NAME", "production")
+    prod = importlib.reload(importlib.import_module("config.settings.prod"))
+    assert "reclamations.up.railway.app" in prod.ALLOWED_HOSTS
+    assert "healthcheck.railway.app" in prod.ALLOWED_HOSTS
+    assert "https://reclamations.up.railway.app" in prod.CSRF_TRUSTED_ORIGINS

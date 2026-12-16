@@ -133,3 +133,18 @@ Limites de l'offre gratuite :
 - le disque est éphémère : les pièces jointes des réclamations sont perdues à chaque déploiement ou redémarrage. Il faut un disque persistant (offre payante, section `disk` de `render.yaml`) ;
 - le service se met en veille après une période d'inactivité ; le premier accès suivant est lent ;
 - la base PostgreSQL gratuite a une durée de vie limitée : consulter les conditions de Render.
+
+## Déploiement sur Railway
+
+Railway construit le `Dockerfile` (réglages dans `railway.toml`) et fournit `PORT`.
+
+1. **New Project → Deploy from GitHub repo**, choisir ce dépôt.
+2. Dans le projet : **+ Create → Database → PostgreSQL**.
+3. Dans le service web, onglet **Variables**, ajouter :
+   - `DATABASE_URL` = `${{Postgres.DATABASE_URL}}` (référence vers la base) ;
+   - `SECRET_KEY` = une clé aléatoire (`python -c "import secrets; print(secrets.token_urlsafe(64))"`) ;
+   - `DEBUG` = `False`, `I18N_STRICT` = `False` ;
+   - `ADMIN_EMAIL` et `ADMIN_PASSWORD` : premier administrateur, créé au démarrage (supprimer `ADMIN_PASSWORD` ensuite) ;
+   - optionnel : `GUNICORN_WORKERS` = `2`, `SECURE_HSTS_SECONDS` = `3600`.
+4. Onglet **Settings → Networking → Generate Domain** : le domaine `*.up.railway.app` est accepté automatiquement (`RAILWAY_PUBLIC_DOMAIN`), ainsi que l'hôte des contrôles de santé.
+5. Pièces jointes : ajouter un **Volume** monté sur `/app/private_media`, sinon elles sont perdues à chaque déploiement. Le conteneur tourne avec un utilisateur non root : si l'envoi d'une pièce jointe échoue faute de droits d'écriture, ajouter la variable `RAILWAY_RUN_UID` = `0`.

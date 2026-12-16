@@ -1,0 +1,11 @@
+# Railway: builds the Dockerfile; the start command lives in its CMD
+# (migrate, createcachetable, ensure_admin, gunicorn on $PORT).
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/healthz"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
